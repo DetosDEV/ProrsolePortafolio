@@ -3,79 +3,151 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ProrsoleDEV | Roblox Developer &amp; Luau Scripter</title>
+<title>Prorsole | Roblox Developer &amp; Luau Scripter</title>
 <meta name="description" content="Prorsole is a Roblox developer and advanced Luau scripter. Gameplay systems, backend and UI for Roblox games. Lead Scripter on An Average Tycoon (6M+ visits). Open for commissions.">
-<meta property="og:title" content="ProrsoleDEV | Roblox Developer">
+<meta property="og:title" content="Prorsole | Roblox Developer">
 <meta property="og:description" content="Gameplay systems, backend and UI for Roblox games. Clean, modular, exploit-resistant Luau.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#0c0a0b">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%238b0000'/%3E%3Ctext x='16' y='23' font-family='Arial' font-weight='900' font-size='19' text-anchor='middle' fill='%23f7b733'%3EP%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230c0a0b'/%3E%3Crect x='9' y='9' width='14' height='14' rx='2' fill='%23f7b733' transform='rotate(12 16 16)'/%3E%3C/svg%3E">
+<script>
+  (function(){var d=document.documentElement;if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;d.classList.add('motion');window.addEventListener('error',function(){d.classList.remove('motion');d.classList.add('ready')});setTimeout(function(){d.classList.add('ready')},4000);})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Instrument+Sans:wght@400..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-/* VOICE  work: a freelancer's studio page, confident and tidy
-   IDEA   the page is built from Roblox Studio: baseplate grid, script editor, Explorer tree
-   PICTURE a Studio script window with real, exploit-safe Luau, sitting on a red baseplate field
-   COLOUR near-black ground, blood red fields, gold for prices, figures and the main call to action
-   TYPE   Archivo expanded (display) + Instrument Sans (text) + JetBrains Mono (code only)
-   LAYOUT laptop: pitch left, editor right over the red field; phone: pitch, then editor on a red band */
-:root{--bg:#0c0a0b;--bg2:#131011;--bg3:#1a1517;--line:#2a2124;--line2:#3a2e31;--ink:#f4eee8;--mute:#ab9f9a;--dim:#7d726e;--red:#8b0000;--red2:#a3121a;--gold:#f7b733;--gold2:#ffc95a;--goldink:#1d1405;--gut:max(4vw,16px)}
+
+:root{--bg:#0c0a0b;--bg2:#121011;--bg3:#1a1517;--line:#272022;--line2:#3a2e31;--ink:#f4eee8;--mute:#ab9f9a;--dim:#7d726e;--red:#8b0000;--hot:#d41f2b;--gold:#f7b733;--gold2:#ffc95a;--goldink:#1d1405;--gut:max(4vw,16px);--ease:cubic-bezier(.2,.75,.2,1);--io:cubic-bezier(.76,0,.24,1);interpolate-size:allow-keywords}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:84px;color-scheme:dark}
+.motion:not(.ready) body{overflow:hidden}
 body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
-img{max-width:100%;display:block}
+body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;background-image:var(--grain,none);opacity:.05}
+img,video{max-width:100%;display:block}
 a{color:inherit}
 p{margin:0}
+button{font:inherit;color:inherit}
+::selection{background:var(--gold);color:var(--goldink)}
 h1,h2,h3{font-family:Archivo,"Arial Narrow",sans-serif;font-stretch:112%;letter-spacing:-.02em;line-height:1.05;margin:0;font-weight:800}
+h2 em,h1 em{font-style:normal;color:var(--gold)}
 .wrap{width:min(1240px,100% - 2*var(--gut));margin-inline:auto}
-.grid-bg,.hero::before{background-color:var(--red);background-image:linear-gradient(rgba(0,0,0,.2) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,.2) 1px,transparent 1px);background-size:32px 32px}
+.baseplate{background-color:var(--red);background-image:linear-gradient(rgba(0,0,0,.22) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,.22) 1px,transparent 1px);background-size:32px 32px}
+
+/* word-by-word reveals */
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.12em;margin-bottom:-.12em}
+.w>span{display:inline-block}
+.motion [data-split] .w>span{transform:translateY(112%);transition:transform 1.05s var(--ease);transition-delay:calc(var(--i)*55ms)}
+.motion [data-split].in .w>span{transform:none}
+.motion [data-reveal]{opacity:0;transform:translateY(34px);transition:opacity 1s var(--ease),transform 1s var(--ease);transition-delay:var(--d,0ms)}
+.motion [data-reveal].in{opacity:1;transform:none}
+
+/* intro curtain */
+.intro{display:none}
+.motion .intro{display:grid;position:fixed;inset:0;z-index:100;place-items:center;transition:transform 1s var(--io)}
+.intro.out{transform:translateY(-101%)}
+.intro-word{font:900 clamp(44px,9vw,120px)/1 Archivo,sans-serif;font-stretch:118%;letter-spacing:-.04em;overflow:hidden;padding-bottom:.1em}
+.intro-word span{display:inline-block;animation:rise .9s var(--ease) both}
+.intro-word b{color:var(--gold);font-weight:900}
+.intro-num{position:absolute;right:var(--gut);bottom:28px;font:500 15px/1 "JetBrains Mono",monospace;color:rgba(255,255,255,.8)}
+.intro-bar{position:absolute;left:0;bottom:0;height:4px;width:100%;background:var(--gold);transform:scaleX(var(--p,0));transform-origin:left}
+
+/* custom cursor + hover preview */
+.cursor{position:fixed;left:0;top:0;z-index:95;pointer-events:none;opacity:0;transition:opacity .3s}
+.cursor.show{opacity:1}
+.cursor i{position:absolute;left:-48px;top:-48px;width:96px;height:96px;border-radius:50%;border:4px solid var(--gold);transform:scale(.34);transition:transform .45s var(--ease),background .3s,border-color .3s;display:grid;place-items:center}
+.cursor.hover i{transform:scale(.6);background:rgba(247,183,51,.12)}
+.cursor.label i{transform:scale(1);background:var(--gold);border-color:var(--gold)}
+.cursor b{font:700 14px/1 "Instrument Sans",sans-serif;color:var(--goldink);opacity:0;transition:opacity .2s}
+.cursor.label b{opacity:1}
+.peek{position:fixed;left:0;top:0;z-index:40;pointer-events:none}
+.peek-in{width:300px;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#000;border:1px solid var(--line2);box-shadow:0 30px 60px -20px rgba(0,0,0,.8);transform:translate(28px,-50%) scale(.5);opacity:0;transition:transform .5s var(--ease),opacity .3s}
+.peek.on .peek-in{transform:translate(28px,-50%) scale(1);opacity:1}
+.peek img{width:100%;height:100%;object-fit:cover}
+.toast{position:fixed;left:50%;bottom:24px;z-index:96;display:flex;align-items:center;gap:10px;padding:14px 18px;border-radius:12px;background:var(--ink);color:var(--bg);font-weight:600;font-size:15px;box-shadow:0 20px 40px -10px rgba(0,0,0,.6);transform:translate(-50%,calc(100% + 40px));visibility:hidden;transition:transform .5s var(--ease),visibility .5s;max-width:calc(100% - 32px)}
+.toast.on{transform:translate(-50%,0);visibility:visible}
+.toast svg{width:18px;height:18px;color:#1f9d55;flex:none}
 
 /* nav */
-.nav{position:sticky;top:0;z-index:20;background:rgba(12,10,11,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .2s}
+.nav{position:sticky;top:0;z-index:30;background:rgba(12,10,11,.8);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
 .nav.scrolled{border-bottom-color:var(--line)}
-.nav .wrap{display:flex;align-items:center;gap:28px;height:68px}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:Archivo,sans-serif;font-stretch:112%;font-weight:800;font-size:19px;letter-spacing:-.01em}
-.logo i{display:grid;place-items:center;width:30px;height:30px;border-radius:7px;background:var(--red);color:var(--gold);font-style:normal;font-size:17px}
-.logo b{font-weight:800}
-.logo span{color:var(--gold)}
-.nav ul{display:flex;gap:24px;list-style:none;margin:0 0 0 auto;padding:0}
-.nav ul a{text-decoration:none;color:var(--mute);font-size:15px;font-weight:500}
-.nav ul a:hover{color:var(--ink)}
-.nav .btn{height:40px;padding:0 16px;font-size:14.5px}
+.nav .wrap{display:flex;align-items:center;gap:28px;height:70px}
+.logo{text-decoration:none;font:800 22px/1 Archivo,sans-serif;font-stretch:115%;letter-spacing:-.03em}
+.logo span{color:var(--gold);display:inline-block;transition:transform .5s var(--ease)}
+.logo:hover span{transform:translateY(-3px) rotate(-4deg)}
+.nav ul{display:flex;gap:26px;list-style:none;margin:0 0 0 auto;padding:0}
+.nav ul a{position:relative;text-decoration:none;color:var(--mute);font-size:15px;font-weight:500;transition:color .25s}
+.nav ul a::after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:2px;border-radius:2px;background:var(--gold);transform:scaleX(0);transform-origin:right;transition:transform .45s var(--ease)}
+.nav ul a:hover,.nav ul a.active{color:var(--ink)}
+.nav ul a:hover::after,.nav ul a.active::after{transform:scaleX(1);transform-origin:left}
+.nav .btn{height:42px;padding:0 18px;font-size:14.5px}
+.progress{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:linear-gradient(90deg,var(--hot),var(--gold));transform:scaleX(0);transform-origin:0 50%}
+.menu-btn{display:none;width:44px;height:44px;border:1px solid var(--line2);border-radius:10px;background:none;cursor:pointer;position:relative}
+.menu-btn i{position:absolute;left:12px;right:12px;height:2px;background:currentColor;border-radius:2px;transition:transform .35s var(--ease),top .35s var(--ease)}
+.menu-btn i:first-child{top:16px}.menu-btn i:last-child{top:25px}
+.menu-open .menu-btn i:first-child{top:20.5px;transform:rotate(45deg)}
+.menu-open .menu-btn i:last-child{top:20.5px;transform:rotate(-45deg)}
+.sheet{position:fixed;inset:70px 0 auto 0;z-index:29;background:var(--bg);border-bottom:1px solid var(--line);padding:8px var(--gut) 24px;display:grid;transform:translateY(-12px);opacity:0;visibility:hidden;transition:opacity .3s,transform .4s var(--ease),visibility .3s}
+.menu-open .sheet{opacity:1;transform:none;visibility:visible}
+.sheet a{padding:14px 0;border-bottom:1px solid var(--line);text-decoration:none;font:750 26px/1.2 Archivo,sans-serif;font-stretch:112%}
 
 /* buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:50px;padding:0 22px;border-radius:9px;font:600 15.5px/1 "Instrument Sans",sans-serif;text-decoration:none;cursor:pointer;border:1px solid transparent;white-space:nowrap;transition:background .15s,border-color .15s,color .15s}
-.btn svg{width:18px;height:18px;flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:54px;padding:0 26px;border-radius:12px;font:600 15.5px/1 "Instrument Sans",sans-serif;text-decoration:none;cursor:pointer;border:1px solid transparent;white-space:nowrap;position:relative;overflow:hidden;isolation:isolate;transition:color .3s,border-color .3s,transform .35s var(--ease)}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;transform:translateY(101%);transition:transform .45s var(--ease)}
+.btn:hover::before{transform:none}
+.btn svg{width:18px;height:18px;flex:none;transition:transform .35s var(--ease)}
+.btn:hover .arr{transform:translateX(4px)}
 .btn-gold{background:var(--gold);color:var(--goldink)}
-.btn-gold:hover{background:var(--gold2)}
+.btn-gold::before{background:var(--ink)}
 .btn-line{background:transparent;color:var(--ink);border-color:var(--line2)}
-.btn-line:hover{border-color:var(--gold);color:var(--gold)}
-.btn:focus-visible,.nav a:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.btn-line::before{background:var(--gold)}
+.btn-line:hover{color:var(--goldink);border-color:var(--gold)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 
 /* hero */
-.hero{position:relative;padding:64px 0 88px}
-.hero::before{content:"";position:absolute;top:0;right:0;bottom:0;width:36vw}
-.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:56px;align-items:center}
-.status{display:inline-flex;align-items:center;gap:9px;padding:7px 14px 7px 12px;border:1px solid var(--line2);border-radius:99px;font-size:14px;color:var(--mute);margin-bottom:26px}
-.status b{width:8px;height:8px;border-radius:50%;background:#3ccf6e;box-shadow:0 0 0 4px rgba(60,207,110,.15)}
-.hero h1{font-size:clamp(40px,5vw,66px);font-weight:850}
-.hero h1 em{font-style:normal;color:var(--gold)}
-.lede{margin-top:24px;font-size:18.5px;color:var(--mute);max-width:34em}
+.hero{position:relative;padding:76px 0 104px;overflow:hidden}
+.field{position:absolute;top:0;right:0;bottom:0;width:37vw;background-color:var(--red);background-image:radial-gradient(480px circle at var(--mx,55%) var(--my,45%),rgba(255,176,64,.26),transparent 62%),linear-gradient(rgba(0,0,0,.24) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,.24) 1px,transparent 1px);background-size:100% 100%,32px 32px,32px 32px;transform-origin:right center}
+.motion:not(.ready) .field{transform:scaleX(0)}
+.motion.ready .field{animation:wipe 1.3s var(--io) backwards,drift 5s linear infinite}
+@keyframes wipe{from{transform:scaleX(0)}}
+@keyframes drift{from{background-position:0 0,0 0,0 0}to{background-position:0 0,32px 32px,32px 32px}}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:60px;align-items:center}
+.status{display:inline-flex;align-items:center;gap:10px;padding:7px 15px 7px 12px;border:1px solid var(--line2);border-radius:99px;font-size:14px;color:var(--mute);margin-bottom:28px;background:rgba(255,255,255,.02)}
+.status b{position:relative;width:8px;height:8px;border-radius:50%;background:#3ccf6e}
+.motion .status b::after{content:"";position:absolute;inset:0;border-radius:50%;background:#3ccf6e;animation:ping 2s ease-out infinite}
+@keyframes ping{from{transform:scale(1);opacity:.7}to{transform:scale(3.4);opacity:0}}
+.hero h1{font-size:clamp(42px,5.3vw,74px);font-weight:850}
+.motion:not(.ready) .hero h1 .w>span{transform:translateY(112%)}
+.motion.ready .hero h1 .w>span{animation:rise 1.1s var(--ease) backwards;animation-delay:calc(var(--i)*60ms + 150ms)}
+@keyframes rise{from{transform:translateY(112%)}}
+.motion:not(.ready) .fade{opacity:0}
+.motion.ready .fade{animation:fadeup 1.1s var(--ease) backwards;animation-delay:var(--d,0ms)}
+@keyframes fadeup{from{opacity:0;transform:translateY(24px)}}
+.lede{margin-top:26px;font-size:18.5px;color:var(--mute);max-width:34em}
 .lede strong{color:var(--ink);font-weight:600}
-.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:44px;border-top:1px solid var(--line)}
-.stats div{padding-top:18px}
-.stats div+div{padding-left:22px;border-left:1px solid var(--line);margin-top:18px;padding-top:0}
-.stats div:first-child{margin-top:0}
-.stats strong{display:block;font:850 clamp(28px,3vw,38px)/1 Archivo,sans-serif;font-stretch:112%;letter-spacing:-.02em}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:48px;border-top:1px solid var(--line);padding-top:20px}
+.stats div+div{padding-left:22px;border-left:1px solid var(--line)}
+.stats strong{display:block;font:850 clamp(30px,3.2vw,44px)/1 Archivo,sans-serif;font-stretch:112%;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .stats span{display:block;margin-top:8px;font-size:14px;color:var(--mute);line-height:1.35}
 
-/* studio window */
-.studio{background:#252526;border:1px solid #0a0a0a;border-radius:10px;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.04),0 30px 60px -30px rgba(0,0,0,.8);font:13px/1.5 "JetBrains Mono",Consolas,monospace;color:#cccccc}
-.studio-bar{display:flex;align-items:stretch;background:#1b1b1c;border-bottom:1px solid #111;height:38px}
+/* studio window + floating parts */
+.stage{position:relative;perspective:1400px}
+.tilt{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .7s var(--ease)}
+.studio{position:relative;z-index:2;background:#252526;border:1px solid #0a0a0a;border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.05),0 50px 90px -40px rgba(0,0,0,.95);font:13px/1.5 "JetBrains Mono",Consolas,monospace;color:#cccccc}
+.motion:not(.ready) .studio{opacity:0}
+.motion.ready .studio{animation:pop 1.2s var(--ease) .45s backwards}
+@keyframes pop{from{opacity:0;transform:translateY(40px) scale(.96)}}
+.cube{position:absolute;z-index:var(--zi,3);width:var(--s);transform:translate(calc(var(--px,0) * var(--z) * 1px),calc(var(--py,0) * var(--z) * 1px));transition:transform .8s var(--ease)}
+.cube svg{display:block;width:100%;height:auto;filter:drop-shadow(0 18px 18px rgba(0,0,0,.45))}
+.motion .cube svg{animation:bob var(--t,6s) ease-in-out infinite;animation-delay:var(--dl,0s)}
+@keyframes bob{50%{transform:translateY(-14px) rotate(7deg)}}
+.motion:not(.ready) .cube{opacity:0}
+.motion.ready .cube{animation:fadeup 1s var(--ease) backwards;animation-delay:var(--in,1s)}
+.studio-bar{display:flex;align-items:stretch;background:#1b1b1c;border-bottom:1px solid #111;height:40px}
 .dots{display:flex;gap:7px;align-items:center;padding:0 14px}
 .dots i{width:11px;height:11px;border-radius:50%;background:#3a3a3c}
+.dots i:first-child{background:#ff5f57}.dots i:nth-child(2){background:#febc2e}.dots i:nth-child(3){background:#28c840}
 .tab{display:flex;align-items:center;gap:7px;padding:0 16px;color:#8e8e8e;font-family:"Instrument Sans",sans-serif;font-size:13.5px;border-right:1px solid #111}
 .tab.on{background:#252526;color:#ececec;box-shadow:inset 0 2px 0 var(--gold)}
 .tab svg,.tree svg{width:14px;height:14px;flex:none}
@@ -87,116 +159,170 @@ h1,h2,h3{font-family:Archivo,"Arial Narrow",sans-serif;font-stretch:112%;letter-
 .code{padding:14px 14px 16px 0;overflow-x:auto;counter-reset:ln;tab-size:2;-moz-tab-size:2}
 .l{display:block;white-space:pre;min-height:1.5em}
 .l::before{counter-increment:ln;content:counter(ln);display:inline-block;width:2.4em;margin-right:1.1em;text-align:right;color:#5d5d5d}
+.l.pending{visibility:hidden}
+.l.cur{background:rgba(255,255,255,.05)}
+.l.cur::before{color:#c9c9c9}
 .k{color:#f86d7c}.b{color:#84d6f7}.s{color:#adf195}.n{color:#ffc600}.c{color:#808080;font-style:italic}.m{color:#fdfbac}.t{color:#84d6f7}
-.caret{display:inline-block;width:2px;height:1.15em;vertical-align:-.2em;margin-left:2px;background:#e6e6e6;animation:blink 1.1s steps(1) infinite}
+.caret{display:inline-block;width:2px;height:1.15em;vertical-align:-.2em;margin-left:1px;background:#e6e6e6;animation:blink 1.1s steps(1) infinite}
+.typing .caret{animation:none}
 @keyframes blink{50%{opacity:0}}
 .studio-foot{display:flex;justify-content:space-between;gap:12px;padding:7px 14px;background:#1b1b1c;border-top:1px solid #111;color:#7d7d7d;font-size:12.5px;font-family:"Instrument Sans",sans-serif}
+.lint{display:inline-flex;align-items:center;gap:6px;transition:color .3s}
+.lint.ok{color:#58d68d}
+
+/* kinetic marquee */
+.mq{overflow:hidden;padding:clamp(26px,4vw,44px) 0;border-block:1px solid var(--line);background:var(--bg2)}
+.mq-row{display:flex;white-space:nowrap}
+.mq-row+.mq-row{margin-top:6px}
+.mq-track{display:flex;flex:none;will-change:transform}
+.mq-track span{display:inline-flex;align-items:center;gap:.35em;padding-right:.35em;font:900 clamp(42px,7.2vw,104px)/1.02 Archivo,sans-serif;font-stretch:118%;letter-spacing:-.035em}
+.mq-track span::after{content:"";width:.22em;height:.22em;background:var(--gold);border-radius:.04em;transform:rotate(12deg);margin-left:.15em}
+.mq-row.out span{color:transparent;-webkit-text-stroke:1.5px rgba(244,238,232,.38)}
+.mq-row.out span::after{background:var(--hot)}
 
 /* sections */
-section{padding:clamp(64px,8vw,112px) 0}
-.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end;margin-bottom:44px}
-.head h2{font-size:clamp(32px,3.6vw,48px)}
+section{padding:clamp(80px,10vw,136px) 0;position:relative}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end;margin-bottom:52px}
+.head h2{font-size:clamp(38px,4.8vw,64px)}
 .head p{color:var(--mute);font-size:17px;max-width:32em;justify-self:end}
 .alt{background:var(--bg2);border-block:1px solid var(--line)}
+#work{background:radial-gradient(900px 420px at 90% 0%,rgba(139,0,0,.28),transparent 70%)}
 
 /* work */
-.work{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
-.card{display:flex;flex-direction:column;gap:14px;text-decoration:none}
-.media{position:relative;aspect-ratio:16/10;border-radius:10px;overflow:hidden;background:#000;border:1px solid var(--line)}
-.media img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
-.card:hover .media img{transform:scale(1.03)}
-.big{grid-column:span 2;grid-row:span 2}
-.big .media{aspect-ratio:auto;flex:1;min-height:320px}
+.work{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 24px}
+.card{display:flex;flex-direction:column;gap:16px;text-decoration:none}
+.media{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000;border:1px solid var(--line);transition:border-color .4s,transform .6s var(--ease),box-shadow .6s var(--ease)}
+.media img,.media video{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
+.media::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.65),transparent 50%);opacity:0;transition:opacity .45s}
+.card:hover .media{border-color:rgba(247,183,51,.6);transform:translateY(-6px);box-shadow:0 30px 50px -30px rgba(212,31,43,.55)}
+.card:hover .media img,.card:hover .media video{transform:scale(1.06)}
+.card:hover .media::after{opacity:1}
+.hd{position:absolute;z-index:1;top:12px;right:12px;padding:3px 8px;border-radius:6px;background:rgba(0,0,0,.6);font-size:12px;font-weight:700;color:var(--gold)}
 .cap{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
-.cap h3{font-size:20px;font-weight:750}
-.big .cap h3{font-size:26px}
+.cap h3{font-size:22px;font-weight:750;transition:color .3s}
+.card:hover .cap h3{color:var(--gold)}
 .cap p{margin-top:5px;color:var(--mute);font-size:15px;line-height:1.45}
 .tag{flex:none;padding:4px 10px;border-radius:99px;font-size:12.5px;font-weight:600;background:var(--bg3);border:1px solid var(--line2);color:var(--mute);white-space:nowrap}
 .tag.lead{color:var(--gold);border-color:rgba(247,183,51,.35);background:rgba(247,183,51,.07)}
-.more{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:36px;color:var(--mute);font-size:15px}
-.more a{color:var(--ink);text-underline-offset:4px;text-decoration-color:var(--line2)}
+.more{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin-top:48px;padding-top:24px;border-top:1px solid var(--line);color:var(--mute);font-size:15px}
+.more a{color:var(--ink);text-underline-offset:5px;text-decoration-color:var(--line2);transition:color .25s,text-decoration-color .25s}
 .more a:hover{color:var(--gold);text-decoration-color:var(--gold)}
 
 /* experience */
 .jobs{border-top:1px solid var(--line)}
-.job{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) 170px;gap:32px;padding:30px 0;border-bottom:1px solid var(--line);align-items:start}
-.job h3{font-size:24px}
+.job{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) 150px;gap:32px;padding:34px 20px;margin-inline:-20px;border-bottom:1px solid var(--line);align-items:start;isolation:isolate}
+.job::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(139,0,0,.38),rgba(139,0,0,.08));transform:scaleY(0);transform-origin:bottom;transition:transform .55s var(--ease)}
+.job:hover::before{transform:scaleY(1);transform-origin:top}
+.job h3{font-size:clamp(24px,2.4vw,32px);transition:color .3s,transform .5s var(--ease)}
+.job:hover h3{color:var(--gold);transform:translateX(8px)}
 .role{margin-top:8px;color:var(--mute);font-size:15px}
 .role b{color:var(--ink);font-weight:600}
-.job>p{color:#d8cfc9;font-size:16.5px}
-.job>p strong{color:var(--gold);font-weight:600}
+.job>p,.job>div>p{color:#d8cfc9;font-size:16.5px}
+.job strong{color:var(--gold);font-weight:600}
 .links{display:flex;flex-direction:column;gap:6px;align-items:flex-start;font-size:15px;font-weight:600}
-.links a{text-decoration:none;color:var(--ink)}
-.links a::after{content:" \2197";color:var(--dim)}
+.links a{text-decoration:none;color:var(--ink);display:inline-flex;gap:6px;align-items:center;transition:color .25s}
+.links a svg{width:14px;height:14px;color:var(--dim);transition:transform .35s var(--ease),color .25s}
 .links a:hover{color:var(--gold)}
-.big-num{font:850 34px/1 Archivo,sans-serif;font-stretch:112%;color:var(--gold);letter-spacing:-.02em}
-.big-num small{display:block;margin-top:6px;font:500 13.5px/1.3 "Instrument Sans",sans-serif;color:var(--mute);letter-spacing:0}
+.links a:hover svg{color:var(--gold);transform:translate(2px,-2px)}
 .job ul{margin:12px 0 0;padding-left:18px;color:#d8cfc9}
 .job li{margin-top:4px}
 
 /* services */
-.svc{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:56px}
+.svc{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:56px;align-items:start}
 .svc-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line)}
-.svc-list div{padding:22px 24px 22px 0;border-bottom:1px solid var(--line)}
+.svc-list div{position:relative;padding:26px 24px 26px 0;border-bottom:1px solid var(--line)}
 .svc-list div:nth-child(even){padding-left:24px;border-left:1px solid var(--line)}
-.svc-list h3{font-size:18.5px;font-weight:750;font-stretch:105%}
+.svc-list h3{font-size:19.5px;font-weight:750;font-stretch:105%;display:flex;align-items:center;gap:10px}
+.svc-list h3::before{content:"";width:9px;height:9px;border-radius:2px;background:var(--line2);transform:rotate(12deg);transition:background .3s,transform .6s var(--ease)}
+.svc-list div:hover h3::before{background:var(--gold);transform:rotate(192deg) scale(1.3)}
 .svc-list p{margin-top:6px;color:var(--mute);font-size:15px;line-height:1.45}
-.panel{background:var(--bg3);border:1px solid var(--line);border-radius:12px;padding:28px}
+.panel{position:sticky;top:96px;background:var(--bg3);border:1px solid var(--line);border-radius:16px;padding:30px}
 .panel h3{font-size:18px;font-weight:750;font-stretch:105%;margin-bottom:14px}
-.panel h3+ul{margin-bottom:0}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:30px}
-.chips span{padding:7px 12px;border-radius:7px;background:var(--bg);border:1px solid var(--line2);font-size:14px;font-weight:500}
-.chips span.hl{border-color:rgba(247,183,51,.45);color:var(--gold)}
+.chips span{padding:7px 12px;border-radius:8px;background:var(--bg);border:1px solid var(--line2);font-size:14px;font-weight:500;transition:border-color .25s,color .25s,transform .35s var(--ease)}
+.chips span:hover{transform:translateY(-3px)}
+.chips span:hover,.chips span.hl{border-color:rgba(247,183,51,.45);color:var(--gold)}
 .ticks{list-style:none;margin:0;padding:0;display:grid;gap:11px}
 .ticks li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:10px;font-size:15.5px;line-height:1.45}
 .ticks svg{width:18px;height:18px;margin-top:2px;color:var(--gold)}
 
+/* spotlight border on panels */
+.spot{position:relative}
+.spot::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:radial-gradient(340px circle at var(--x,50%) var(--y,50%),var(--gold),transparent 65%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);opacity:0;transition:opacity .4s;pointer-events:none}
+.spot::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(420px circle at var(--x,50%) var(--y,50%),rgba(247,183,51,.07),transparent 60%);opacity:0;transition:opacity .4s;pointer-events:none}
+.spot:hover::before,.spot:hover::after{opacity:1}
+
 /* pricing */
 .pricing{border:0}
+.motion .pricing.baseplate{animation:drift 7s linear infinite}
 .pricing .head h2{color:#fff}
-.pricing .head p{color:rgba(255,255,255,.82)}
+.pricing .head p{color:rgba(255,255,255,.85)}
 .plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
-.plan{display:flex;flex-direction:column;background:var(--bg);border-radius:14px;padding:clamp(26px,3vw,40px);border:1px solid rgba(0,0,0,.4)}
+.plan{display:flex;flex-direction:column;background:var(--bg);border-radius:18px;padding:clamp(26px,3vw,42px);border:1px solid rgba(0,0,0,.5);transition:transform .6s var(--ease),box-shadow .6s var(--ease)}
+.plan:hover{transform:translateY(-8px);box-shadow:0 40px 70px -35px rgba(0,0,0,.9)}
+.plan.pro{border-color:rgba(247,183,51,.4)}
+.plan>*{position:relative;z-index:1}
 .plan-top{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
 .plan h3{font-size:30px}
 .plan .sub{margin-top:8px;color:var(--mute);font-size:15.5px}
-.price{margin:28px 0 6px;font:900 clamp(52px,6vw,72px)/.9 Archivo,sans-serif;font-stretch:115%;color:var(--gold);letter-spacing:-.03em}
+.price{margin:30px 0 8px;font:900 clamp(58px,6.4vw,84px)/.9 Archivo,sans-serif;font-stretch:115%;color:var(--gold);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .per{color:var(--mute);font-size:15px}
 .plan .fit{margin:22px 0 24px;padding-bottom:24px;border-bottom:1px solid var(--line);font-size:16.5px}
-.plan .ticks{margin-bottom:32px}
+.plan .ticks{margin-bottom:34px}
+.plan .ticks a{color:var(--gold);text-underline-offset:3px}
 .plan .btn{margin-top:auto;align-self:flex-start}
-.terms{margin-top:28px;color:rgba(255,255,255,.88);font-size:15.5px}
+.terms{margin-top:30px;color:rgba(255,255,255,.9);font-size:15.5px}
 .terms b{color:#fff}
 
 /* faq */
 .faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:64px;align-items:start}
-.faq h2{font-size:clamp(32px,3.6vw,48px)}
+.faq h2{font-size:clamp(38px,4.8vw,64px)}
+.faq-side{position:sticky;top:110px}
 .faq-side p{margin:18px 0 26px;color:var(--mute);font-size:17px}
 details{border-bottom:1px solid var(--line)}
 details:first-child{border-top:1px solid var(--line)}
-summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;font:750 20px/1.25 Archivo,sans-serif;font-stretch:108%;letter-spacing:-.01em}
+details::details-content{height:0;overflow:clip;transition:height .5s var(--ease),content-visibility .5s allow-discrete}
+details[open]::details-content{height:auto}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:26px 0;font:750 clamp(19px,1.8vw,23px)/1.25 Archivo,sans-serif;font-stretch:108%;letter-spacing:-.01em;transition:color .25s,padding .4s var(--ease)}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;border:1px solid var(--line2);font:400 20px/1 "Instrument Sans",sans-serif;color:var(--mute);transition:transform .2s}
-details[open] summary::after{content:"\2212";color:var(--gold);border-color:var(--gold)}
-summary:hover{color:var(--gold)}
-.ans{padding:0 48px 24px 0;color:#d8cfc9;display:grid;gap:12px}
+summary::after{content:"";flex:none;width:36px;height:36px;border-radius:50%;border:1px solid var(--line2);background:linear-gradient(currentColor,currentColor) center/12px 2px no-repeat,linear-gradient(currentColor,currentColor) center/2px 12px no-repeat;color:var(--mute);transition:transform .5s var(--ease),border-color .3s,color .3s,background-color .3s}
+summary:hover{color:var(--gold);padding-left:8px}
+details[open] summary::after{transform:rotate(135deg);color:var(--goldink);border-color:var(--gold);background-color:var(--gold)}
+.ans{padding:0 52px 28px 0;color:#d8cfc9;display:grid;gap:12px}
 .ans strong{color:var(--ink)}
 
-/* contact */
-.contact{padding-bottom:56px}
-.cta{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:56px;align-items:end;padding-bottom:56px;border-bottom:1px solid var(--line)}
-.cta h2{font-size:clamp(38px,5vw,64px);font-weight:850}
-.cta h2 em{font-style:normal;color:var(--gold)}
-.cta>div>p{margin-top:20px;color:var(--mute);font-size:18px;max-width:30em}
-.facts{display:grid;gap:0;border-top:1px solid var(--line)}
-.facts div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+/* contact + footer */
+.site-foot{position:relative;padding:clamp(80px,10vw,136px) 0 28px;background:radial-gradient(900px 500px at 10% 100%,rgba(139,0,0,.35),transparent 70%),var(--bg2);border-top:1px solid var(--line);overflow:hidden}
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:64px;align-items:start}
+.contact h2{font-size:clamp(44px,5.6vw,78px);font-weight:850}
+.contact-intro>p{margin-top:22px;color:var(--mute);font-size:18px;max-width:30em}
+.facts{display:grid;margin:34px 0 0;border-top:1px solid var(--line)}
+.facts div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;padding:15px 0;border-bottom:1px solid var(--line);font-size:15.5px}
 .facts dt{color:var(--dim);font-weight:600}
 .facts dd{margin:0}
-.facts .ctas{margin-top:24px}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 32px;padding-top:28px;color:var(--dim);font-size:14.5px}
-footer nav{display:flex;flex-wrap:wrap;gap:22px}
-footer a{text-decoration:none;color:var(--mute)}
-footer a:hover{color:var(--gold)}
+.facts dd small{display:block;margin-top:2px;color:var(--mute);font-size:14px}
+.clock{color:var(--gold);font-weight:600;font-variant-numeric:tabular-nums}
+.reach-label{margin-bottom:14px;color:var(--mute);font-size:15px}
+.reach{display:grid;border-top:1px solid var(--line)}
+.row{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:16px;width:100%;padding:22px 20px;border:0;border-bottom:1px solid var(--line);background:linear-gradient(90deg,var(--red),#5e0606) no-repeat 0 0/0% 100%;text-align:left;text-decoration:none;cursor:pointer;transition:background-size .6s var(--ease)}
+.row:hover{background-size:100% 100%}
+.row strong{display:block;font:800 clamp(24px,2.6vw,34px)/1.05 Archivo,sans-serif;font-stretch:112%;letter-spacing:-.02em;transition:transform .5s var(--ease)}
+.row:hover strong{transform:translateX(8px)}
+.row small{display:block;margin-top:6px;color:var(--mute);font-size:15px;transition:color .3s,transform .5s var(--ease)}
+.row:hover small{color:rgba(255,255,255,.85);transform:translateX(8px)}
+.row .act{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14.5px;color:var(--mute);transition:color .3s}
+.row .act i{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--line2);transition:transform .5s var(--ease),background .3s,border-color .3s,color .3s}
+.row .act svg{width:18px;height:18px}
+.row:hover .act{color:#fff}
+.row:hover .act i{background:var(--gold);border-color:var(--gold);color:var(--goldink);transform:rotate(-45deg)}
+.row.copy:hover .act i{transform:scale(1.08)}
+.row.main strong{color:var(--gold)}
+.row.main:hover strong{color:#fff}
+.mega{display:block;width:100%;height:auto;margin:clamp(64px,9vw,120px) 0 18px;font-family:Archivo,sans-serif;font-weight:900;font-stretch:115%;overflow:visible}
+.foot-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px 32px;padding-top:22px;border-top:1px solid var(--line);color:var(--dim);font-size:14.5px}
+.foot-bar nav{display:flex;flex-wrap:wrap;gap:22px}
+.foot-bar a{text-decoration:none;color:var(--mute);transition:color .25s}
+.foot-bar a:hover{color:var(--gold)}
 
 @media (max-width:1100px){
   .studio-body{grid-template-columns:minmax(0,1fr)}
@@ -204,21 +330,22 @@ footer a:hover{color:var(--gold)}
   .code{padding-left:4px}
 }
 @media (max-width:960px){
-  .hero{padding:44px 0 0}
-  .hero::before{top:auto;width:100%;height:360px}
-  .hero .wrap{grid-template-columns:minmax(0,1fr);gap:48px}
-  .hero .studio{margin-bottom:48px}
+  .hero{padding:52px 0 0}
+  .field{top:auto;width:100%;height:400px;transform-origin:center bottom}
+  .motion:not(.ready) .field{transform:scaleY(0)}
+  .motion.ready .field{animation:wipeY 1.2s var(--io) backwards}
+  @keyframes wipeY{from{transform:scaleY(0)}}
+  .hero .wrap{grid-template-columns:minmax(0,1fr);gap:56px}
+  .stage{margin-bottom:64px}
   .job{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}
-  .job .links,.job .big-num{grid-column:2}
-  .svc,.faq,.cta{grid-template-columns:minmax(0,1fr);gap:40px}
+  .job .links{grid-column:2}
+  .svc,.faq,.contact{grid-template-columns:minmax(0,1fr);gap:44px}
+  .panel,.faq-side{position:static}
   .work{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .big{grid-column:auto;grid-row:auto}
-  .big .media{aspect-ratio:16/10;flex:none;min-height:0}
-  .big .cap h3{font-size:20px}
 }
-@media (max-width:720px){
-  .nav ul{display:none}
-  .nav .btn{margin-left:auto}
+@media (max-width:760px){
+  .nav ul,.nav .btn{display:none}
+  .menu-btn{display:block;margin-left:auto}
   .head{grid-template-columns:minmax(0,1fr);gap:14px}
   .head p{justify-self:start}
   .plans{grid-template-columns:minmax(0,1fr)}
@@ -230,20 +357,27 @@ footer a:hover{color:var(--gold)}
   .stats div+div{padding-left:14px}
   .stats span{font-size:13px}
   .work{grid-template-columns:minmax(0,1fr)}
-  .job{grid-template-columns:minmax(0,1fr);gap:14px;padding:26px 0}
-  .job .links,.job .big-num{grid-column:auto}
-  .job .links{flex-direction:row;flex-wrap:wrap;gap:6px 18px}
+  .job{grid-template-columns:minmax(0,1fr);gap:14px;padding:28px 0;margin-inline:0}
+  .job::before{display:none}
+  .job:hover h3{transform:none}
+  .job .links{grid-column:auto;flex-direction:row;flex-wrap:wrap;gap:6px 20px}
   .svc-list{grid-template-columns:minmax(0,1fr)}
   .svc-list div:nth-child(even){padding-left:0;border-left:0}
   .ans{padding-right:0}
-  summary{font-size:18px}
   .facts div{grid-template-columns:minmax(0,1fr);gap:2px}
-  .studio-foot span+span{display:none}
+  .row{padding:20px 4px}
+  .row .act span{display:none}
+  .studio-foot span:first-child{display:none}
+  .studio-foot{justify-content:flex-end}
+  .cube.c3{display:none}
+}
+@media (hover:none){
+  .cursor,.peek{display:none}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .caret{animation:none}
-  .media img{transition:none}
+  *,*::before,*::after{transition-duration:.01ms!important}
 }
 </style>
 </head>
@@ -257,12 +391,30 @@ footer a:hover{color:var(--gold)}
   <symbol id="i-script" viewBox="0 0 16 16"><path d="M3 1.5h7l3 3v10H3z" fill="#5aa8f0"/><path d="M10 1.5v3h3" fill="#bfe0ff"/><path d="M5.5 8h5M5.5 10.5h5" stroke="#e4f2ff" stroke-width="1.2"/></symbol>
   <symbol id="i-check" viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-copy" viewBox="0 0 20 20"><rect x="6.5" y="6.5" width="10" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M13.5 4.5v-.5a1.5 1.5 0 0 0-1.5-1.5H5A1.5 1.5 0 0 0 3.5 4v7A1.5 1.5 0 0 0 5 12.5h.5" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
-  <symbol id="i-arrow" viewBox="0 0 20 20"><path d="M5 10h10M11 5.5L15.5 10 11 14.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 20 20"><path d="M4 10h11M11 5.5L15.5 10 11 14.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-out" viewBox="0 0 16 16"><path d="M5 11L11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="part" viewBox="0 0 100 104">
+    <path d="M50 22 92 44 50 66 8 44z" fill="var(--top)"/>
+    <path d="M8 44 50 66v34L8 78z" fill="var(--left)"/>
+    <path d="M92 44 50 66v34l42-22z" fill="var(--right)"/>
+    <path d="M37 37v-9h26v9c0 4-6 7-13 7s-13-3-13-7z" fill="var(--left)"/>
+    <ellipse cx="50" cy="28" rx="13" ry="6.5" fill="var(--top)"/>
+    <ellipse cx="46" cy="26.5" rx="5" ry="2" fill="#fff" opacity=".35"/>
+  </symbol>
 </svg>
+
+<div class="intro baseplate" id="intro" aria-hidden="true">
+  <div class="intro-word"><span>prorsole<b>.dev</b></span></div>
+  <div class="intro-num" id="introNum">000</div>
+  <div class="intro-bar" id="introBar"></div>
+</div>
+<div class="cursor" id="cursor" aria-hidden="true"><i><b id="cursorLabel"></b></i></div>
+<div class="peek" id="peek" aria-hidden="true"><div class="peek-in"><img id="peekImg" alt=""></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"><svg><use href="#i-check"/></svg><span id="toastText"></span></div>
 
 <header class="nav" id="nav">
   <div class="wrap">
-    <a class="logo" href="#top" aria-label="ProrsoleDEV, back to top"><i>P</i><b>Prorsole<span>DEV</span></b></a>
+    <a class="logo" href="#top" aria-label="prorsole.dev, back to top">prorsole<span>.dev</span></a>
     <ul>
       <li><a href="#work">Work</a></li>
       <li><a href="#experience">Experience</a></li>
@@ -270,53 +422,80 @@ footer a:hover{color:var(--gold)}
       <li><a href="#pricing">Pricing</a></li>
       <li><a href="#faq">FAQ</a></li>
     </ul>
-    <a class="btn btn-gold" href="https://create.roblox.com/talent/creators/7624921" target="_blank" rel="noopener">Hire me</a>
+    <a class="btn btn-gold magnetic" href="#contact">Contact</a>
+    <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="sheet"><i></i><i></i></button>
   </div>
+  <div class="progress" id="progress"></div>
 </header>
+<nav class="sheet" id="sheet" aria-label="Mobile menu">
+  <a href="#work">Work</a>
+  <a href="#experience">Experience</a>
+  <a href="#services">Services</a>
+  <a href="#pricing">Pricing</a>
+  <a href="#faq">FAQ</a>
+  <a href="#contact">Contact</a>
+</nav>
 
 <main id="top">
 
 <!-- HERO -->
-<div class="hero">
+<div class="hero" id="hero">
+  <div class="field" id="field" aria-hidden="true"></div>
   <div class="wrap">
     <div>
-      <div class="status"><b></b>Open for commissions and part-time roles</div>
-      <h1>I build the systems that make <em>Roblox</em> games work.</h1>
-      <p class="lede">I'm <strong>Prorsole</strong>, a Roblox developer and advanced Luau scripter. Gameplay systems, backend and UI, written clean, modular and built to resist exploits and memory leaks.</p>
-      <div class="ctas">
-        <a class="btn btn-gold" href="https://create.roblox.com/talent/creators/7624921" target="_blank" rel="noopener">Hire me on Talent Hub <svg><use href="#i-arrow"/></svg></a>
-        <button class="btn btn-line copy-discord" type="button"><svg><use href="#i-copy"/></svg><span>Discord: prorsole.dev</span></button>
+      <div class="status fade" style="--d:80ms"><b></b>Open for commissions and part-time roles</div>
+      <h1 aria-label="I build the systems that make Roblox games work.">
+        <span class="w" aria-hidden="true"><span style="--i:0">I</span></span>
+        <span class="w" aria-hidden="true"><span style="--i:1">build</span></span>
+        <span class="w" aria-hidden="true"><span style="--i:2">the</span></span>
+        <span class="w" aria-hidden="true"><span style="--i:3">systems</span></span>
+        <span class="w" aria-hidden="true"><span style="--i:4">that</span></span>
+        <span class="w" aria-hidden="true"><span style="--i:5">make</span></span>
+        <span class="w" aria-hidden="true"><span style="--i:6"><em>Roblox</em></span></span>
+        <span class="w" aria-hidden="true"><span style="--i:7">games</span></span>
+        <span class="w" aria-hidden="true"><span style="--i:8">work.</span></span>
+      </h1>
+      <p class="lede fade" style="--d:650ms">I'm <strong>Prorsole</strong>, a Roblox developer and advanced Luau scripter. Gameplay systems, backend and UI, written clean, modular and built to resist exploits and memory leaks.</p>
+      <div class="ctas fade" style="--d:800ms">
+        <a class="btn btn-gold magnetic" href="#contact">Get in touch <svg class="arr"><use href="#i-arrow"/></svg></a>
+        <button class="btn btn-line magnetic copy-discord" type="button"><svg><use href="#i-copy"/></svg>Discord: prorsole.dev</button>
       </div>
-      <div class="stats">
-        <div><strong>6M+</strong><span>visits across projects</span></div>
-        <div><strong>25K+</strong><span>followers on TikTok</span></div>
-        <div><strong>3+ yrs</strong><span>scripting in Luau</span></div>
+      <div class="stats fade" style="--d:950ms">
+        <div><strong data-count="6" data-suffix="M+">6M+</strong><span>visits across projects</span></div>
+        <div><strong data-count="25" data-suffix="K+">25K+</strong><span>followers on TikTok</span></div>
+        <div><strong data-count="3" data-suffix="+ yrs">3+ yrs</strong><span>scripting in Luau</span></div>
       </div>
     </div>
 
-    <div class="studio" role="img" aria-label="A Luau module in a Roblox Studio style editor: a shop service that validates every purchase on the server and cleans up when players leave.">
-      <div class="studio-bar">
-        <div class="dots"><i></i><i></i><i></i></div>
-        <div class="tab on"><svg><use href="#i-mod"/></svg>ShopService</div>
-        <div class="tab"><svg><use href="#i-mod"/></svg>DataService</div>
-      </div>
-      <div class="studio-body">
-        <div class="tree">
-          <p>Explorer</p>
-          <div style="padding-left:12px"><svg><use href="#i-world"/></svg>Workspace</div>
-          <div style="padding-left:12px"><svg><use href="#i-box"/></svg>Players</div>
-          <div style="padding-left:12px"><svg><use href="#i-box"/></svg>ReplicatedStorage</div>
-          <div style="padding-left:28px"><svg><use href="#i-folder"/></svg>Shared</div>
-          <div style="padding-left:12px"><svg><use href="#i-box"/></svg>ServerScriptService</div>
-          <div style="padding-left:28px"><svg><use href="#i-folder"/></svg>Services</div>
-          <div style="padding-left:44px"><svg><use href="#i-mod"/></svg>DataService</div>
-          <div class="sel" style="padding-left:44px"><svg><use href="#i-mod"/></svg>ShopService</div>
-          <div style="padding-left:44px"><svg><use href="#i-mod"/></svg>Items</div>
-          <div style="padding-left:28px"><svg><use href="#i-script"/></svg>Main</div>
-          <div style="padding-left:12px"><svg><use href="#i-box"/></svg>StarterGui</div>
-          <div style="padding-left:12px"><svg><use href="#i-box"/></svg>StarterPlayer</div>
-        </div>
-        <div class="code">
+    <div class="stage" id="stage">
+      <div class="cube c1" style="--s:78px;--z:-22;--zi:1;top:-38px;left:-34px;--top:#ffd27a;--left:#f7b733;--right:#c4860f;--t:7s;--in:1.2s"><svg viewBox="0 0 100 104"><use href="#part"/></svg></div>
+      <div class="cube c2" style="--s:108px;--z:30;bottom:-52px;right:-30px;--top:#e0484f;--left:#b31620;--right:#6e0808;--t:8s;--dl:-2s;--in:1.4s"><svg viewBox="0 0 100 104"><use href="#part"/></svg></div>
+      <div class="cube c3" style="--s:50px;--z:44;top:22%;right:-36px;--top:#5a5a5e;--left:#3a3a3d;--right:#252527;--t:6s;--dl:-4s;--in:1.6s"><svg viewBox="0 0 100 104"><use href="#part"/></svg></div>
+      <div class="tilt" id="tilt">
+        <div class="studio" role="img" aria-label="A Luau module in a Roblox Studio style editor: a shop service that validates every purchase on the server and cleans up when players leave.">
+          <div class="studio-bar">
+            <div class="dots"><i></i><i></i><i></i></div>
+            <div class="tab on"><svg><use href="#i-mod"/></svg>ShopService</div>
+            <div class="tab"><svg><use href="#i-mod"/></svg>DataService</div>
+          </div>
+          <div class="studio-body">
+            <div class="tree">
+              <p>Explorer</p>
+              <div style="padding-left:12px"><svg><use href="#i-world"/></svg>Workspace</div>
+              <div style="padding-left:12px"><svg><use href="#i-box"/></svg>Players</div>
+              <div style="padding-left:12px"><svg><use href="#i-box"/></svg>ReplicatedStorage</div>
+              <div style="padding-left:28px"><svg><use href="#i-folder"/></svg>Shared</div>
+              <div style="padding-left:12px"><svg><use href="#i-box"/></svg>ServerScriptService</div>
+              <div style="padding-left:28px"><svg><use href="#i-folder"/></svg>Services</div>
+              <div style="padding-left:44px"><svg><use href="#i-mod"/></svg>DataService</div>
+              <div class="sel" style="padding-left:44px"><svg><use href="#i-mod"/></svg>ShopService</div>
+              <div style="padding-left:44px"><svg><use href="#i-mod"/></svg>Items</div>
+              <div style="padding-left:28px"><svg><use href="#i-script"/></svg>Main</div>
+              <div style="padding-left:12px"><svg><use href="#i-box"/></svg>StarterGui</div>
+              <div style="padding-left:12px"><svg><use href="#i-box"/></svg>StarterPlayer</div>
+            </div>
+            <div class="code" id="code">
+<span class="l"><span class="c">--!strict</span></span>
 <span class="l"><span class="k">local</span> Players = <span class="b">game</span>:<span class="m">GetService</span>(<span class="s">"Players"</span>)</span>
 <span class="l"><span class="k">local</span> Items = <span class="b">require</span>(<span class="b">script</span>.Parent.Items)</span>
 <span class="l"></span>
@@ -346,48 +525,62 @@ footer a:hover{color:var(--gold)}
 <span class="l">	profile.Cash -= item.Price</span>
 <span class="l">	<span class="b">table</span>.<span class="m">insert</span>(profile.Owned, id)</span>
 <span class="l">	<span class="k">return true</span></span>
-<span class="l"><span class="k">end</span><span class="caret"></span></span>
+<span class="l"><span class="k">end</span><span class="caret" id="caret"></span></span>
+            </div>
+          </div>
+          <div class="studio-foot"><span>ServerScriptService.Services.ShopService</span><span class="lint ok" id="lint"><svg width="12" height="12"><use href="#i-check"/></svg><span id="lintText">0 problems</span></span></div>
         </div>
       </div>
-      <div class="studio-foot"><span>ServerScriptService.Services.ShopService</span><span>Luau · strict</span></div>
     </div>
   </div>
+</div>
+
+<!-- KINETIC MARQUEE -->
+<div class="mq" id="mq" aria-hidden="true">
+  <div class="mq-row" data-dir="1"><div class="mq-track">
+    <span>Gameplay systems</span><span>Backend &amp; data</span><span>UI scripting</span><span>Optimization</span><span>Debugging</span><span>Full game scripting</span>
+    <span>Gameplay systems</span><span>Backend &amp; data</span><span>UI scripting</span><span>Optimization</span><span>Debugging</span><span>Full game scripting</span>
+  </div></div>
+  <div class="mq-row out" data-dir="-1"><div class="mq-track">
+    <span>Disaster Rush</span><span>An Average Tycoon</span><span>Marvel Champions</span><span>Puerto Rico Wanted</span><span>World Simulation</span>
+    <span>Disaster Rush</span><span>An Average Tycoon</span><span>Marvel Champions</span><span>Puerto Rico Wanted</span><span>World Simulation</span>
+  </div></div>
 </div>
 
 <!-- WORK -->
 <section id="work">
   <div class="wrap">
     <div class="head">
-      <h2>Selected work</h2>
-      <p>Solo games, lead scripting roles and commissions. Clips recorded in-game.</p>
+      <h2 data-split>Selected work</h2>
+      <p data-reveal>Solo games, lead scripting roles and commissions. Clips recorded in-game.</p>
     </div>
     <div class="work">
-      <a class="card big" href="https://www.roblox.com/games/120208930429609/Disaster-Rush-X2-MONEY" target="_blank" rel="noopener">
-        <div class="media"><img src="https://raw.githubusercontent.com/DetosDEV/DetosDEV/main/assets/disaster-rush.gif" alt="Disaster Rush gameplay: the Robot Patrol disaster"></div>
-        <div class="cap"><div><h3>Disaster Rush</h3><p>Robot Patrol disaster. Scripting, VFX, SFX, GFX and modeling, all built solo.</p></div><span class="tag lead">Solo game</span></div>
+      <a class="card" data-reveal data-cursor="Play" style="--d:0ms" href="https://www.roblox.com/games/120208930429609/Disaster-Rush-X2-MONEY" target="_blank" rel="noopener">
+        <div class="media" data-clip="disaster-rush"><img src="https://raw.githubusercontent.com/DetosDEV/DetosDEV/main/assets/disaster-rush.gif" width="480" height="270" alt="Disaster Rush gameplay: the Robot Patrol disaster"></div>
+        <div class="cap"><div><h3>Disaster Rush</h3><p>Robot Patrol disaster. Scripting, VFX, SFX, GFX and modeling, all solo.</p></div><span class="tag lead">Solo game</span></div>
       </a>
-      <div class="card">
-        <div class="media"><img src="https://raw.githubusercontent.com/DetosDEV/DetosDEV/main/assets/marvel-champions.gif" alt="Marvel Champions loading screen and character select" loading="lazy"></div>
-        <div class="cap"><div><h3>Marvel Champions</h3><p>Loading screen and character select UI.</p></div><span class="tag lead">Lead scripter</span></div>
+      <div class="card" data-reveal style="--d:100ms">
+        <div class="media" data-clip="marvel-champions"><img src="https://raw.githubusercontent.com/DetosDEV/DetosDEV/main/assets/marvel-champions.gif" width="480" height="270" alt="Marvel Champions loading screen and character select" loading="lazy"></div>
+        <div class="cap"><div><h3>Marvel Champions</h3><p>Core systems, loading screen and character select UI.</p></div><span class="tag lead">Lead scripter</span></div>
       </div>
-      <div class="card">
-        <div class="media"><img src="https://raw.githubusercontent.com/DetosDEV/DetosDEV/main/assets/puerto-rico-wanted.gif" alt="Puerto Rico Wanted intro sequence" loading="lazy"></div>
-        <div class="cap"><div><h3>Puerto Rico Wanted</h3><p>Intro and loading sequence.</p></div><span class="tag">Commission</span></div>
+      <div class="card" data-reveal style="--d:200ms">
+        <div class="media" data-clip="puerto-rico-wanted"><img src="https://raw.githubusercontent.com/DetosDEV/DetosDEV/main/assets/puerto-rico-wanted.gif" width="480" height="270" alt="Puerto Rico Wanted intro sequence" loading="lazy"></div>
+        <div class="cap"><div><h3>Puerto Rico Wanted</h3><p>Intro sequence and map.</p></div><span class="tag">Commission</span></div>
       </div>
-      <div class="card">
-        <div class="media"><img src="https://raw.githubusercontent.com/DetosDEV/DetosDEV/main/assets/world-blox.png" alt="2D world simulation sandbox inspired by World Blox" loading="lazy"></div>
+      <div class="card" data-reveal style="--d:0ms">
+        <div class="media" data-clip="world-simulation"><img src="https://raw.githubusercontent.com/DetosDEV/DetosDEV/main/assets/world-blox.png" width="960" height="540" alt="2D world simulation sandbox inspired by World Blox" loading="lazy"></div>
         <div class="cap"><div><h3>2D World Simulation</h3><p>Sandbox inspired by World Blox.</p></div><span class="tag lead">Solo game</span></div>
       </div>
-      <div class="card">
-        <div class="media"><img src="https://raw.githubusercontent.com/DetosDEV/DetosDEV/main/assets/global-messages.gif" alt="Chat command sending a server-wide announcement" loading="lazy"></div>
+      <div class="card" data-reveal style="--d:100ms">
+        <div class="media" data-clip="global-announcements"><img src="https://raw.githubusercontent.com/DetosDEV/DetosDEV/main/assets/global-messages.gif" width="480" height="270" alt="Chat command sending a server-wide announcement" loading="lazy"></div>
         <div class="cap"><div><h3>Global Announcements</h3><p>Chat command that broadcasts a server-wide message.</p></div><span class="tag">Commission</span></div>
       </div>
-      <div class="card">
-        <div class="media"><img src="https://raw.githubusercontent.com/DetosDEV/DetosDEV/main/assets/likes-leaderboard.gif" alt="Live top-likes leaderboard with profile card" loading="lazy"></div>
+      <div class="card" data-reveal style="--d:200ms">
+        <div class="media" data-clip="likes-leaderboard"><img src="https://raw.githubusercontent.com/DetosDEV/DetosDEV/main/assets/likes-leaderboard.gif" width="480" height="270" alt="Live top-likes leaderboard with profile card" loading="lazy"></div>
         <div class="cap"><div><h3>Likes Leaderboard</h3><p>Live top-likes board with a player profile card.</p></div><span class="tag">Commission</span></div>
       </div>
     </div>
-    <div class="more">More clips on TikTok:
+    <div class="more" data-reveal>More clips on TikTok:
       <a href="https://www.tiktok.com/@prorsole.dev/video/7591986043063127316" target="_blank" rel="noopener">Clip 1</a>
       <a href="https://www.tiktok.com/@prorsole.dev/video/7583445317203315988" target="_blank" rel="noopener">Clip 2</a>
       <a href="https://www.tiktok.com/@prorsole.dev/video/7581683648282348820" target="_blank" rel="noopener">Clip 3</a>
@@ -402,40 +595,40 @@ footer a:hover{color:var(--gold)}
 <section id="experience" class="alt">
   <div class="wrap">
     <div class="head">
-      <h2>Experience</h2>
-      <p>From leading the scripting on a 6M-visit tycoon to shipping a full game on my own.</p>
+      <h2 data-split>Experience</h2>
+      <p data-reveal>From leading the scripting on a 6M-visit tycoon to shipping a full game on my own.</p>
     </div>
     <div class="jobs">
-      <article class="job">
+      <article class="job" data-reveal>
         <div><h3>An Average Tycoon</h3><div class="role"><b>Lead Scripter</b> at SyndicatedBuilders, 2026</div></div>
         <p>Designed the game's core systems across frontend and backend, plus bug fixing and architecture. The game has passed <strong>6M visits</strong> with an active player base.</p>
         <div class="links">
-          <a href="https://www.roblox.com/games/92236982129943/An-Average-Tycoon-Anniversary" target="_blank" rel="noopener">Play</a>
-          <a href="https://www.roblox.com/communities/33484527/SyndicatedBuilders#!/about" target="_blank" rel="noopener">Group</a>
-          <a href="https://discord.gg/ATjNKGjGJ" target="_blank" rel="noopener">Discord</a>
+          <a href="https://www.roblox.com/games/92236982129943/An-Average-Tycoon-Anniversary" target="_blank" rel="noopener">Play <svg><use href="#i-out"/></svg></a>
+          <a href="https://www.roblox.com/communities/33484527/SyndicatedBuilders#!/about" target="_blank" rel="noopener">Group <svg><use href="#i-out"/></svg></a>
+          <a href="https://discord.gg/ATjNKGjGJ" target="_blank" rel="noopener">Discord <svg><use href="#i-out"/></svg></a>
         </div>
       </article>
-      <article class="job">
+      <article class="job" data-reveal data-peek="https://raw.githubusercontent.com/DetosDEV/DetosDEV/main/assets/disaster-rush.gif">
         <div><h3>Disaster Rush</h3><div class="role"><b>Solo Developer</b> at SCProle Studios, 2025 to 2026</div></div>
         <p>Built 100% solo: scripting, VFX, SFX, GFX and modeling. Founded <strong>SCProle Studios</strong> alongside it.</p>
         <div class="links">
-          <a href="https://www.roblox.com/games/120208930429609/Disaster-Rush-X2-MONEY" target="_blank" rel="noopener">Play</a>
-          <a href="https://www.roblox.com/communities/33768782/SCProle-Studios#!/about" target="_blank" rel="noopener">Group</a>
+          <a href="https://www.roblox.com/games/120208930429609/Disaster-Rush-X2-MONEY" target="_blank" rel="noopener">Play <svg><use href="#i-out"/></svg></a>
+          <a href="https://www.roblox.com/communities/33768782/SCProle-Studios#!/about" target="_blank" rel="noopener">Group <svg><use href="#i-out"/></svg></a>
         </div>
       </article>
-      <article class="job">
+      <article class="job" data-reveal data-peek="https://raw.githubusercontent.com/DetosDEV/DetosDEV/main/assets/marvel-champions.gif">
         <div><h3>Marvel Champions</h3><div class="role"><b>Lead Scripter</b>, contract</div></div>
         <p>Hired to build <strong>all of the game's core systems</strong>, along with the loading screen and character select UI.</p>
       </article>
-      <article class="job">
+      <article class="job" data-reveal data-peek="https://raw.githubusercontent.com/DetosDEV/DetosDEV/main/assets/world-blox.png">
         <div><h3>2D World Simulation</h3><div class="role"><b>Solo Developer</b>, personal project</div></div>
         <p>A 2D world-simulation sandbox inspired by World Blox, built 100% solo.</p>
       </article>
-      <article class="job">
+      <article class="job" data-reveal data-peek="https://raw.githubusercontent.com/DetosDEV/DetosDEV/main/assets/puerto-rico-wanted.gif">
         <div><h3>Puerto Rico Wanted</h3><div class="role"><b>Commission</b>, intro and map</div></div>
         <p>Commissioned to create the game's intro sequence and map.</p>
       </article>
-      <article class="job">
+      <article class="job" data-reveal data-peek="https://raw.githubusercontent.com/DetosDEV/DetosDEV/main/assets/likes-leaderboard.gif">
         <div><h3>Commissions</h3><div class="role"><b>Systems</b> for different clients</div></div>
         <div>
           <p>Standalone systems delivered to spec, for example:</p>
@@ -453,11 +646,11 @@ footer a:hover{color:var(--gold)}
 <section id="services">
   <div class="wrap">
     <div class="head">
-      <h2>Services</h2>
-      <p>Everything below is included in both packages, whether it's one task or a monthly role.</p>
+      <h2 data-split>Services</h2>
+      <p data-reveal>Everything below is included in both packages, whether it's one task or a monthly role.</p>
     </div>
     <div class="svc">
-      <div class="svc-list">
+      <div class="svc-list" data-reveal>
         <div><h3>Gameplay systems</h3><p>The core mechanics and features players interact with.</p></div>
         <div><h3>Backend &amp; data</h3><p>Architecture, data management and server-side logic.</p></div>
         <div><h3>UI scripting</h3><p>Menus, loading screens, leaderboards and HUDs.</p></div>
@@ -467,18 +660,18 @@ footer a:hover{color:var(--gold)}
         <div><h3>Full game scripting</h3><p>Complete games, paid in milestones.</p></div>
         <div><h3>Team integration</h3><p>Working with your builders, modelers and UI designers.</p></div>
       </div>
-      <aside class="panel">
+      <aside class="panel spot" data-reveal style="--d:120ms">
         <h3>Toolkit</h3>
         <div class="chips">
           <span class="hl">Luau</span><span class="hl">Roblox Studio</span><span>OOP architectures</span><span>Rojo</span><span>Knit</span><span>VS Code</span><span>Git &amp; GitHub</span>
         </div>
         <h3>How I work</h3>
         <ul class="ticks">
-          <li><svg><use href="#i-check"/></svg>Clean, modular and maintainable code</li>
-          <li><svg><use href="#i-check"/></svg>Exploit-resistant: the server validates everything</li>
-          <li><svg><use href="#i-check"/></svg>No memory leaks, connections cleaned up</li>
-          <li><svg><use href="#i-check"/></svg>Quick to adapt to an existing codebase</li>
-          <li><svg><use href="#i-check"/></svg>Clear written communication, terms agreed up front</li>
+          <li><svg><use href="#i-check"/></svg><span>Clean, modular and maintainable code</span></li>
+          <li><svg><use href="#i-check"/></svg><span>Exploit-resistant: the server validates everything</span></li>
+          <li><svg><use href="#i-check"/></svg><span>No memory leaks, connections cleaned up</span></li>
+          <li><svg><use href="#i-check"/></svg><span>Quick to adapt to an existing codebase</span></li>
+          <li><svg><use href="#i-check"/></svg><span>Clear written communication, terms agreed up front</span></li>
         </ul>
       </aside>
     </div>
@@ -486,46 +679,46 @@ footer a:hover{color:var(--gold)}
 </section>
 
 <!-- PRICING -->
-<section id="pricing" class="pricing grid-bg">
+<section id="pricing" class="pricing baseplate">
   <div class="wrap">
     <div class="head">
-      <h2>Packages</h2>
-      <p>One task or a long-term role. Final price depends on scope and is agreed before any work starts.</p>
+      <h2 data-split>Packages</h2>
+      <p data-reveal>One task or a long-term role. Final price depends on scope and is agreed before any work starts.</p>
     </div>
     <div class="plans">
-      <div class="plan">
+      <div class="plan spot" data-reveal>
         <div class="plan-top"><div><h3>Essential</h3><p class="sub">Simple, focused, effective.</p></div></div>
-        <div class="price">$25+</div>
+        <div class="price" data-count="25" data-prefix="$" data-suffix="+">$25+</div>
         <div class="per">Task-based payment</div>
         <p class="fit">Perfect for specific tasks, individual systems and smaller development needs.</p>
         <ul class="ticks">
-          <li><svg><use href="#i-check"/></svg>Small bug fixes and debugging</li>
-          <li><svg><use href="#i-check"/></svg>Development of individual systems</li>
-          <li><svg><use href="#i-check"/></svg>UI scripting and gameplay features</li>
-          <li><svg><use href="#i-check"/></svg>Existing code improvements and optimization</li>
-          <li><svg><use href="#i-check"/></svg>Full game scripting paid in milestones</li>
+          <li><svg><use href="#i-check"/></svg><span>Small bug fixes and debugging</span></li>
+          <li><svg><use href="#i-check"/></svg><span>Development of individual systems</span></li>
+          <li><svg><use href="#i-check"/></svg><span>UI scripting and gameplay features</span></li>
+          <li><svg><use href="#i-check"/></svg><span>Existing code improvements and optimization</span></li>
+          <li><svg><use href="#i-check"/></svg><span>Full game scripting paid in milestones</span></li>
           <li><svg><use href="#i-check"/></svg><span>All services listed in <a href="#services">Services</a></span></li>
         </ul>
-        <a class="btn btn-line" href="https://create.roblox.com/talent/creators/7624921" target="_blank" rel="noopener">Start a task <svg><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-line magnetic" href="#contact">Start a task <svg class="arr"><use href="#i-arrow"/></svg></a>
       </div>
-      <div class="plan">
+      <div class="plan pro spot" data-reveal style="--d:120ms">
         <div class="plan-top"><div><h3>Elevate</h3><p class="sub">Dedicated development, built to scale.</p></div><span class="tag lead">Long-term</span></div>
-        <div class="price">$200+</div>
+        <div class="price" data-count="200" data-prefix="$" data-suffix="+">$200+</div>
         <div class="per">Monthly payment</div>
         <p class="fit">Best for established projects and teams looking for a reliable long-term developer.</p>
         <ul class="ticks">
-          <li><svg><use href="#i-check"/></svg>Ongoing development and new features</li>
-          <li><svg><use href="#i-check"/></svg>Bug fixing and system maintenance</li>
-          <li><svg><use href="#i-check"/></svg>Continuous improvements and optimization</li>
-          <li><svg><use href="#i-check"/></svg>Daily or scheduled collaboration with your team, depending on availability</li>
-          <li><svg><use href="#i-check"/></svg>Long-term technical support</li>
-          <li><svg><use href="#i-check"/></svg>Weekly payment arrangements can also be discussed</li>
+          <li><svg><use href="#i-check"/></svg><span>Ongoing development and new features</span></li>
+          <li><svg><use href="#i-check"/></svg><span>Bug fixing and system maintenance</span></li>
+          <li><svg><use href="#i-check"/></svg><span>Continuous improvements and optimization</span></li>
+          <li><svg><use href="#i-check"/></svg><span>Daily or scheduled collaboration with your team, depending on availability</span></li>
+          <li><svg><use href="#i-check"/></svg><span>Long-term technical support</span></li>
+          <li><svg><use href="#i-check"/></svg><span>Weekly payment arrangements can also be discussed</span></li>
           <li><svg><use href="#i-check"/></svg><span>All services listed in <a href="#services">Services</a></span></li>
         </ul>
-        <a class="btn btn-gold" href="https://create.roblox.com/talent/creators/7624921" target="_blank" rel="noopener">Discuss a monthly role <svg><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-gold magnetic" href="#contact">Discuss a monthly role <svg class="arr"><use href="#i-arrow"/></svg></a>
       </div>
     </div>
-    <p class="terms"><b>USD preferred.</b> Robux accepted depending on the project and payment method.</p>
+    <p class="terms" data-reveal><b>USD preferred.</b> Robux accepted depending on the project and payment method.</p>
   </div>
 </section>
 
@@ -533,11 +726,11 @@ footer a:hover{color:var(--gold)}
 <section id="faq">
   <div class="wrap faq">
     <div class="faq-side">
-      <h2>Questions</h2>
-      <p>The things studios usually ask before we start. Anything else, message me on Discord.</p>
-      <button class="btn btn-line copy-discord" type="button"><svg><use href="#i-copy"/></svg><span>Discord: prorsole.dev</span></button>
+      <h2 data-split>Questions</h2>
+      <p data-reveal>The things studios usually ask before we start. Anything else, just ask on Discord.</p>
+      <button class="btn btn-line magnetic copy-discord" type="button" data-reveal><svg><use href="#i-copy"/></svg>Discord: prorsole.dev</button>
     </div>
-    <div>
+    <div data-reveal style="--d:120ms">
       <details open>
         <summary>Why me?</summary>
         <div class="ans">
@@ -566,66 +759,347 @@ footer a:hover{color:var(--gold)}
   </div>
 </section>
 
-<!-- CONTACT -->
-<section class="contact alt" id="contact">
+</main>
+
+<!-- CONTACT + FOOTER -->
+<footer class="site-foot" id="contact">
   <div class="wrap">
-    <div class="cta">
-      <div>
-        <h2>Have a system in mind? <em>Let's build it.</em></h2>
-        <p>Open for commissions of any kind of system, and for part-time or full-time roles when the game's vision, design and compensation are the right fit.</p>
-      </div>
-      <div>
-        <dl class="facts">
-          <div><dt>Availability</dt><dd>Usually from 4 PM Chile time. University before that.</dd></div>
+    <div class="contact">
+      <div class="contact-intro">
+        <h2 data-split>Have a system in mind? <em>Let's build it.</em></h2>
+        <p data-reveal>Open for commissions of any kind of system, and for part-time or full-time roles when the game's vision, design and compensation are the right fit.</p>
+        <dl class="facts" data-reveal>
+          <div><dt>Availability</dt><dd>Usually from 4 PM Chile time. University before that.<small>It's <span class="clock" id="clock">--:--</span> in Chile right now.</small></dd></div>
           <div><dt>Languages</dt><dd>Native Spanish, fluent written English. I prefer text over voice calls.</dd></div>
-          <div><dt>Contact</dt><dd>Roblox Talent Hub or Discord <b>prorsole.dev</b>, where I'm happy to share more samples of my work.</dd></div>
         </dl>
-        <div class="ctas">
-          <a class="btn btn-gold" href="https://create.roblox.com/talent/creators/7624921" target="_blank" rel="noopener">Hire me on Talent Hub <svg><use href="#i-arrow"/></svg></a>
-          <button class="btn btn-line copy-discord" type="button"><svg><use href="#i-copy"/></svg><span>Copy Discord</span></button>
+      </div>
+      <div data-reveal style="--d:120ms">
+        <p class="reach-label">Reach me wherever is easiest for you:</p>
+        <div class="reach">
+          <button class="row main copy-discord" type="button" data-cursor="Copy">
+            <span><strong>Discord</strong><small>prorsole.dev, happy to share more samples of my work here</small></span>
+            <span class="act"><span>Copy username</span><i><svg><use href="#i-copy"/></svg></i></span>
+          </button>
+          <a class="row" href="https://create.roblox.com/talent/creators/7624921" target="_blank" rel="noopener" data-cursor="Open">
+            <span><strong>Talent Hub</strong><small>Hire me through Roblox Creator Hub</small></span>
+            <span class="act"><i><svg><use href="#i-arrow"/></svg></i></span>
+          </a>
+          <a class="row" href="https://www.roblox.com/users/7624921/profile" target="_blank" rel="noopener" data-cursor="Open">
+            <span><strong>Roblox</strong><small>My profile and games</small></span>
+            <span class="act"><i><svg><use href="#i-arrow"/></svg></i></span>
+          </a>
+          <a class="row" href="https://www.tiktok.com/@prorsole.dev" target="_blank" rel="noopener" data-cursor="Open">
+            <span><strong>TikTok</strong><small>@prorsole.dev, my dev process, 25K+ followers</small></span>
+            <span class="act"><i><svg><use href="#i-arrow"/></svg></i></span>
+          </a>
+          <a class="row" href="https://www.youtube.com/@Prorsole" target="_blank" rel="noopener" data-cursor="Open">
+            <span><strong>YouTube</strong><small>@Prorsole</small></span>
+            <span class="act"><i><svg><use href="#i-arrow"/></svg></i></span>
+          </a>
         </div>
       </div>
     </div>
-  </div>
-  <footer>
-    <div class="wrap">
-      <span>&copy; 2026 ProrsoleDEV</span>
-      <nav aria-label="Social links">
-        <a href="https://create.roblox.com/talent/creators/7624921" target="_blank" rel="noopener">Talent Hub</a>
-        <a href="https://www.roblox.com/users/7624921/profile" target="_blank" rel="noopener">Roblox</a>
-        <a href="https://www.tiktok.com/@prorsole.dev" target="_blank" rel="noopener">TikTok</a>
-        <a href="https://www.youtube.com/@Prorsole" target="_blank" rel="noopener">YouTube</a>
+
+    <svg class="mega" data-reveal viewBox="0 0 1200 196" role="img" aria-label="prorsole.dev">
+      <defs>
+        <linearGradient id="mg1" x1="0" y1="0" x2="0" y2="1"><stop offset=".1" stop-color="#f4eee8" stop-opacity=".95"/><stop offset="1" stop-color="#f4eee8" stop-opacity=".06"/></linearGradient>
+        <linearGradient id="mg2" x1="0" y1="0" x2="0" y2="1"><stop offset=".1" stop-color="#f7b733"/><stop offset="1" stop-color="#f7b733" stop-opacity=".1"/></linearGradient>
+      </defs>
+      <text x="2" y="150" font-size="190" textLength="1196" lengthAdjust="spacingAndGlyphs" fill="url(#mg1)">prorsole<tspan fill="url(#mg2)">.dev</tspan></text>
+    </svg>
+
+    <div class="foot-bar">
+      <span>&copy; 2026 Prorsole. Roblox developer, Chile.</span>
+      <nav aria-label="Footer">
+        <a href="#work">Work</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#contact">Contact</a>
+        <a href="#top">Back to top &uarr;</a>
       </nav>
     </div>
-  </footer>
-</section>
-
-</main>
+  </div>
+</footer>
 
 <script>
 {
-  const nav = document.getElementById('nav');
-  const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 8);
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
+  const root = document.documentElement;
+  const motion = root.classList.contains('motion');
+  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+  const $ = (s) => document.querySelector(s);
+  const $$ = (s) => [...document.querySelectorAll(s)];
 
-  const HANDLE = 'prorsole.dev';
-  document.querySelectorAll('.copy-discord').forEach((btn) => {
-    const label = btn.querySelector('span');
-    const original = label.textContent;
-    btn.addEventListener('click', async () => {
-      let ok = false;
-      try { await navigator.clipboard.writeText(HANDLE); ok = true; } catch (e) {
-        const ta = document.createElement('textarea');
-        ta.value = HANDLE; document.body.appendChild(ta); ta.select();
-        try { ok = document.execCommand('copy'); } catch (e2) {}
-        ta.remove();
-      }
-      label.textContent = ok ? 'Copied: ' + HANDLE : 'Discord: ' + HANDLE;
-      clearTimeout(btn._t);
-      btn._t = setTimeout(() => { label.textContent = original; }, 1800);
+  /* film grain texture, drawn once */
+  try {
+    const c = document.createElement('canvas'); c.width = c.height = 160;
+    const g = c.getContext('2d'); const d = g.createImageData(160, 160);
+    for (let i = 0; i < d.data.length; i += 4) { const v = Math.random() * 255 | 0; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; }
+    g.putImageData(d, 0, 0);
+    root.style.setProperty('--grain', 'url(' + c.toDataURL() + ')');
+  } catch (e) {}
+
+  /* split headings into words */
+  const splitNode = (node, counter) => {
+    [...node.childNodes].forEach((ch) => {
+      if (ch.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        ch.textContent.split(/(\s+)/).forEach((tok) => {
+          if (!tok) return;
+          if (/^\s+$/.test(tok)) { frag.appendChild(document.createTextNode(' ')); return; }
+          const w = document.createElement('span'); w.className = 'w';
+          const s = document.createElement('span'); s.style.setProperty('--i', counter.n++); s.textContent = tok;
+          w.appendChild(s); frag.appendChild(w);
+        });
+        ch.replaceWith(frag);
+      } else if (ch.nodeType === 1) splitNode(ch, counter);
     });
-  });
+  };
+  if (motion) $$('[data-split]').forEach((h) => splitNode(h, { n: 0 }));
+
+  /* count-up numbers */
+  const countUp = (el, dur) => {
+    const end = Number(el.dataset.count), pre = el.dataset.prefix || '', suf = el.dataset.suffix || '';
+    const t0 = performance.now();
+    const step = (t) => {
+      const p = Math.min(1, (t - t0) / dur);
+      el.textContent = pre + Math.round(end * (1 - Math.pow(1 - p, 4))) + suf;
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+
+  /* reveal on scroll */
+  if (motion) {
+    const rev = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('in');
+        e.target.querySelectorAll('.price[data-count]').forEach((p) => countUp(p, 1400));
+        rev.unobserve(e.target);
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    $$('[data-reveal],[data-split]').forEach((el) => rev.observe(el));
+    $$('.price[data-count]').forEach((p) => { p.textContent = p.dataset.prefix + '0' + p.dataset.suffix; });
+  }
+
+  /* hero sequence: intro curtain, then headline, editor typing and counters */
+  let started = false;
+  const go = () => {
+    if (started) return; started = true;
+    root.classList.add('ready');
+    if (!motion) return;
+    $$('.stats [data-count]').forEach((el) => { el.textContent = '0' + el.dataset.suffix; setTimeout(() => countUp(el, 1800), 1000); });
+    typeCode();
+  };
+
+  const typeCode = () => {
+    const code = $('#code'), caret = $('#caret'), lint = $('#lint'), lintText = $('#lintText');
+    const lines = [...code.querySelectorAll('.l')];
+    const parts = lines.map((line) => {
+      const nodes = []; const walker = document.createTreeWalker(line, NodeFilter.SHOW_TEXT);
+      while (walker.nextNode()) nodes.push(walker.currentNode);
+      return nodes.map((n) => { const full = n.textContent; n.textContent = ''; return [n, full]; });
+    });
+    lines.forEach((l) => l.classList.add('pending'));
+    code.classList.add('typing'); lint.classList.remove('ok'); lintText.textContent = 'Typing...';
+    (async () => {
+      await sleep(1000);
+      for (let i = 0; i < lines.length; i++) {
+        const line = lines[i];
+        line.classList.remove('pending'); line.classList.add('cur');
+        if (!parts[i].length) line.appendChild(caret);
+        for (const [node, full] of parts[i]) {
+          node.after(caret);
+          for (const ch of full) { node.textContent += ch; if (ch !== '\t' && ch !== ' ') await sleep(6 + Math.random() * 14); }
+        }
+        await sleep(parts[i].length ? 50 : 25);
+        if (i < lines.length - 1) line.classList.remove('cur');
+      }
+      lines[lines.length - 1].appendChild(caret);
+      code.classList.remove('typing');
+      lintText.textContent = 'Analyzing...';
+      await sleep(600);
+      lint.classList.add('ok'); lintText.textContent = '0 problems';
+    })();
+  };
+
+  const intro = $('#intro');
+  let seen = false;
+  try { seen = sessionStorage.getItem('pd-intro') === '1'; sessionStorage.setItem('pd-intro', '1'); } catch (e) {}
+  if (motion && !seen) {
+    const num = $('#introNum'), barEl = $('#introBar'), t0 = performance.now();
+    const tick = (t) => {
+      const p = Math.min(1, (t - t0) / 1000), e = 1 - Math.pow(1 - p, 3);
+      num.textContent = String(Math.round(e * 100)).padStart(3, '0');
+      barEl.style.setProperty('--p', e);
+      if (p < 1) return requestAnimationFrame(tick);
+      intro.classList.add('out');
+      setTimeout(go, 250);
+      setTimeout(() => intro.remove(), 1200);
+    };
+    requestAnimationFrame(tick);
+  } else { intro.remove(); go(); }
+
+  /* nav: border, scroll progress, active link, mobile menu */
+  const nav = $('#nav'), bar = $('#progress');
+  const links = $$('.nav ul a');
+  const spy = new IntersectionObserver((entries) => {
+    entries.forEach((e) => { if (e.isIntersecting) links.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id)); });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  ['work', 'experience', 'services', 'pricing', 'faq'].forEach((id) => spy.observe(document.getElementById(id)));
+  const menuBtn = $('.menu-btn');
+  const setMenu = (open) => {
+    document.body.classList.toggle('menu-open', open);
+    menuBtn.setAttribute('aria-expanded', String(open));
+    menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  };
+  menuBtn.addEventListener('click', () => setMenu(!document.body.classList.contains('menu-open')));
+  $$('.sheet a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
+
+  /* pointer: cursor ring, hover preview, hero parallax, magnetic buttons, spotlight borders */
+  const cursor = $('#cursor'), cursorLabel = $('#cursorLabel'), peek = $('#peek'), peekImg = $('#peekImg');
+  const hero = $('#hero'), field = $('#field'), stage = $('#stage'), tilt = $('#tilt');
+  let mx = innerWidth / 2, my = innerHeight / 2, cx = mx, cy = my, px = mx, py = my, shown = false;
+
+  if (fine && motion) {
+    addEventListener('pointermove', (e) => {
+      mx = e.clientX; my = e.clientY;
+      if (!shown) { shown = true; cx = px = mx; cy = py = my; cursor.classList.add('show'); }
+    }, { passive: true });
+    document.addEventListener('pointerleave', () => { shown = false; cursor.classList.remove('show'); });
+    document.addEventListener('pointerover', (e) => {
+      const t = e.target.closest('a,button,summary,[data-cursor],.media');
+      const label = t && t.closest('[data-cursor]');
+      cursor.classList.toggle('hover', !!t && !label);
+      cursor.classList.toggle('label', !!label);
+      if (label) cursorLabel.textContent = label.dataset.cursor;
+    });
+
+    $$('.job[data-peek]').forEach((job) => {
+      job.addEventListener('pointerenter', () => { peekImg.src = job.dataset.peek; peek.classList.add('on'); });
+      job.addEventListener('pointerleave', () => peek.classList.remove('on'));
+    });
+
+    hero.addEventListener('pointermove', (e) => {
+      const f = field.getBoundingClientRect();
+      field.style.setProperty('--mx', (e.clientX - f.left) + 'px');
+      field.style.setProperty('--my', (e.clientY - f.top) + 'px');
+      const nx = e.clientX / innerWidth - 0.5, ny = e.clientY / innerHeight - 0.5;
+      stage.style.setProperty('--px', nx.toFixed(3));
+      stage.style.setProperty('--py', ny.toFixed(3));
+      tilt.style.setProperty('--ry', (nx * 8).toFixed(2) + 'deg');
+      tilt.style.setProperty('--rx', (-ny * 6).toFixed(2) + 'deg');
+    });
+    hero.addEventListener('pointerleave', () => {
+      ['--px', '--py'].forEach((v) => stage.style.setProperty(v, 0));
+      tilt.style.setProperty('--ry', '0deg'); tilt.style.setProperty('--rx', '0deg');
+    });
+
+    $$('.magnetic').forEach((el) => {
+      el.addEventListener('pointermove', (e) => {
+        const r = el.getBoundingClientRect();
+        el.style.transform = 'translate(' + ((e.clientX - r.left - r.width / 2) * 0.22).toFixed(1) + 'px,' + ((e.clientY - r.top - r.height / 2) * 0.32).toFixed(1) + 'px)';
+      });
+      el.addEventListener('pointerleave', () => { el.style.transform = ''; });
+    });
+  }
+  $$('.spot').forEach((el) => el.addEventListener('pointermove', (e) => {
+    const r = el.getBoundingClientRect();
+    el.style.setProperty('--x', (e.clientX - r.left) + 'px');
+    el.style.setProperty('--y', (e.clientY - r.top) + 'px');
+  }));
+
+  /* kinetic marquee: speeds up, reverses and leans with scroll */
+  const rows = $$('.mq-row').map((r) => ({ el: r, t: r.firstElementChild, dir: Number(r.dataset.dir), x: 0, w: 0 }));
+  const measure = () => rows.forEach((r) => { r.w = r.t.scrollWidth / 2; if (r.dir < 0 && r.x === 0) r.x = -r.w / 2; });
+  measure();
+  addEventListener('resize', measure);
+  if (document.fonts) document.fonts.ready.then(measure);
+  let mqVisible = false;
+  new IntersectionObserver((en) => { mqVisible = en[0].isIntersecting; }).observe($('#mq'));
+
+  /* one animation loop for everything that follows the pointer or the scroll */
+  let lastY = scrollY, vel = 0, scrolled = -1;
+  const frame = () => {
+    const y = scrollY;
+    vel = lerp(vel, y - lastY, 0.12); lastY = y;
+    if (y !== scrolled) {
+      scrolled = y;
+      const max = root.scrollHeight - innerHeight;
+      bar.style.transform = 'scaleX(' + (max > 0 ? y / max : 0) + ')';
+      nav.classList.toggle('scrolled', y > 8);
+      if (motion && y < innerHeight * 1.2) stage.style.translate = '0 ' + (y * -0.07).toFixed(1) + 'px';
+    }
+    if (motion && fine && shown) {
+      cx = lerp(cx, mx, 0.22); cy = lerp(cy, my, 0.22);
+      cursor.style.transform = 'translate3d(' + cx.toFixed(1) + 'px,' + cy.toFixed(1) + 'px,0)';
+      px = lerp(px, mx, 0.12); py = lerp(py, my, 0.12);
+      peek.style.transform = 'translate3d(' + px.toFixed(1) + 'px,' + py.toFixed(1) + 'px,0) rotate(' + clamp((mx - px) * 0.06, -12, 12).toFixed(2) + 'deg)';
+    }
+    if (motion && mqVisible) {
+      const speed = (0.7 + Math.min(Math.abs(vel) * 0.7, 24)) * (vel < -0.4 ? -1 : 1);
+      const skew = clamp(-vel * 0.35, -10, 10).toFixed(2);
+      rows.forEach((r) => {
+        if (!r.w) return;
+        r.x -= r.dir * speed;
+        if (r.x <= -r.w) r.x += r.w;
+        if (r.x > 0) r.x -= r.w;
+        r.t.style.transform = 'translate3d(' + r.x.toFixed(1) + 'px,0,0) skewX(' + skew + 'deg)';
+      });
+    }
+    requestAnimationFrame(frame);
+  };
+  requestAnimationFrame(frame);
+
+  /* work: play a sharp MP4 from assets/ when it exists, otherwise keep the GIF */
+  const vids = new IntersectionObserver((entries) => {
+    entries.forEach((e) => { if (e.isIntersecting) e.target.play().catch(() => {}); else e.target.pause(); });
+  }, { threshold: 0.25 });
+  if (location.protocol.startsWith('http')) {
+    $$('.media[data-clip]').forEach((media) => {
+      const img = media.querySelector('img');
+      const v = document.createElement('video');
+      v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'auto';
+      v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('aria-label', img.alt);
+      v.addEventListener('canplay', () => {
+        if (!img.isConnected) return;
+        img.replaceWith(v);
+        const hd = document.createElement('span'); hd.className = 'hd'; hd.textContent = 'HD';
+        media.appendChild(hd);
+        vids.observe(v);
+      }, { once: true });
+      v.addEventListener('error', () => {}, { once: true });
+      v.src = 'assets/' + media.dataset.clip + '.mp4';
+    });
+  }
+
+  /* copy Discord username, with a toast */
+  const HANDLE = 'prorsole.dev';
+  const toast = $('#toast'), toastText = $('#toastText');
+  let toastTimer;
+  const showToast = (msg) => {
+    toastText.textContent = msg; toast.classList.add('on');
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove('on'), 2600);
+  };
+  $$('.copy-discord').forEach((btn) => btn.addEventListener('click', async () => {
+    let ok = false;
+    try { await navigator.clipboard.writeText(HANDLE); ok = true; } catch (e) {
+      const ta = document.createElement('textarea'); ta.value = HANDLE; document.body.appendChild(ta); ta.select();
+      try { ok = document.execCommand('copy'); } catch (e2) {}
+      ta.remove();
+    }
+    showToast(ok ? 'Copied "' + HANDLE + '". Add me on Discord.' : 'My Discord username is ' + HANDLE);
+  }));
+
+  /* live Chile time next to availability */
+  const clock = $('#clock');
+  try {
+    const fmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'America/Santiago', hour: '2-digit', minute: '2-digit' });
+    const tickClock = () => { clock.textContent = fmt.format(new Date()); };
+    tickClock(); setInterval(tickClock, 30000);
+  } catch (e) { clock.parentElement.remove(); }
 }
 </script>
 </body>

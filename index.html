@@ -1,234 +1,632 @@
-<div align="center">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ProrsoleDEV | Roblox Developer &amp; Luau Scripter</title>
+<meta name="description" content="Prorsole is a Roblox developer and advanced Luau scripter. Gameplay systems, backend and UI for Roblox games. Lead Scripter on An Average Tycoon (6M+ visits). Open for commissions.">
+<meta property="og:title" content="ProrsoleDEV | Roblox Developer">
+<meta property="og:description" content="Gameplay systems, backend and UI for Roblox games. Clean, modular, exploit-resistant Luau.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0c0a0b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%238b0000'/%3E%3Ctext x='16' y='23' font-family='Arial' font-weight='900' font-size='19' text-anchor='middle' fill='%23f7b733'%3EP%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Instrument+Sans:wght@400..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE  work: a freelancer's studio page, confident and tidy
+   IDEA   the page is built from Roblox Studio: baseplate grid, script editor, Explorer tree
+   PICTURE a Studio script window with real, exploit-safe Luau, sitting on a red baseplate field
+   COLOUR near-black ground, blood red fields, gold for prices, figures and the main call to action
+   TYPE   Archivo expanded (display) + Instrument Sans (text) + JetBrains Mono (code only)
+   LAYOUT laptop: pitch left, editor right over the red field; phone: pitch, then editor on a red band */
+:root{--bg:#0c0a0b;--bg2:#131011;--bg3:#1a1517;--line:#2a2124;--line2:#3a2e31;--ink:#f4eee8;--mute:#ab9f9a;--dim:#7d726e;--red:#8b0000;--red2:#a3121a;--gold:#f7b733;--gold2:#ffc95a;--goldink:#1d1405;--gut:max(4vw,16px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+p{margin:0}
+h1,h2,h3{font-family:Archivo,"Arial Narrow",sans-serif;font-stretch:112%;letter-spacing:-.02em;line-height:1.05;margin:0;font-weight:800}
+.wrap{width:min(1240px,100% - 2*var(--gut));margin-inline:auto}
+.grid-bg,.hero::before{background-color:var(--red);background-image:linear-gradient(rgba(0,0,0,.2) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,.2) 1px,transparent 1px);background-size:32px 32px}
 
-<img src="https://capsule-render.vercel.app/api?type=soft&color=0:0B0B0F,55:3A0A0A,100:8B0000&height=170&section=header&text=ProrsoleDEV&fontSize=60&fontColor=F7B733&fontAlignY=42&desc=Roblox%20Developer%20%C2%B7%20Advanced%20Luau%20Scripter&descSize=18&descAlignY=66&animation=fadeIn" width="100%" alt="ProrsoleDEV — Roblox Developer"/>
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:rgba(12,10,11,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .2s}
+.nav.scrolled{border-bottom-color:var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:28px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:Archivo,sans-serif;font-stretch:112%;font-weight:800;font-size:19px;letter-spacing:-.01em}
+.logo i{display:grid;place-items:center;width:30px;height:30px;border-radius:7px;background:var(--red);color:var(--gold);font-style:normal;font-size:17px}
+.logo b{font-weight:800}
+.logo span{color:var(--gold)}
+.nav ul{display:flex;gap:24px;list-style:none;margin:0 0 0 auto;padding:0}
+.nav ul a{text-decoration:none;color:var(--mute);font-size:15px;font-weight:500}
+.nav ul a:hover{color:var(--ink)}
+.nav .btn{height:40px;padding:0 16px;font-size:14.5px}
 
-<a href="https://create.roblox.com/talent/creators/7624921"><img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=18&pause=1400&color=F7B733&center=true&vCenter=true&width=520&lines=Gameplay+systems+%C2%B7+Backend+%C2%B7+UI;Clean%2C+modular%2C+exploit-resistant+code;Open+for+commissions" alt="Gameplay systems · Backend · UI"/></a>
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:50px;padding:0 22px;border-radius:9px;font:600 15.5px/1 "Instrument Sans",sans-serif;text-decoration:none;cursor:pointer;border:1px solid transparent;white-space:nowrap;transition:background .15s,border-color .15s,color .15s}
+.btn svg{width:18px;height:18px;flex:none}
+.btn-gold{background:var(--gold);color:var(--goldink)}
+.btn-gold:hover{background:var(--gold2)}
+.btn-line{background:transparent;color:var(--ink);border-color:var(--line2)}
+.btn-line:hover{border-color:var(--gold);color:var(--gold)}
+.btn:focus-visible,.nav a:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 
-[![Hire me](https://img.shields.io/badge/Hire_me_on_Talent_Hub-F7B733?style=for-the-badge&logo=roblox&logoColor=black)](https://create.roblox.com/talent/creators/7624921)
-[![Roblox](https://img.shields.io/badge/Roblox-151515?style=for-the-badge&logo=roblox&logoColor=white)](https://www.roblox.com/users/7624921/profile)
-[![TikTok](https://img.shields.io/badge/TikTok-151515?style=for-the-badge&logo=tiktok&logoColor=white)](https://www.tiktok.com/@prorsole.dev)
-[![YouTube](https://img.shields.io/badge/YouTube-151515?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/@Prorsole)
+/* hero */
+.hero{position:relative;padding:64px 0 88px}
+.hero::before{content:"";position:absolute;top:0;right:0;bottom:0;width:36vw}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:56px;align-items:center}
+.status{display:inline-flex;align-items:center;gap:9px;padding:7px 14px 7px 12px;border:1px solid var(--line2);border-radius:99px;font-size:14px;color:var(--mute);margin-bottom:26px}
+.status b{width:8px;height:8px;border-radius:50%;background:#3ccf6e;box-shadow:0 0 0 4px rgba(60,207,110,.15)}
+.hero h1{font-size:clamp(40px,5vw,66px);font-weight:850}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.lede{margin-top:24px;font-size:18.5px;color:var(--mute);max-width:34em}
+.lede strong{color:var(--ink);font-weight:600}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:44px;border-top:1px solid var(--line)}
+.stats div{padding-top:18px}
+.stats div+div{padding-left:22px;border-left:1px solid var(--line);margin-top:18px;padding-top:0}
+.stats div:first-child{margin-top:0}
+.stats strong{display:block;font:850 clamp(28px,3vw,38px)/1 Archivo,sans-serif;font-stretch:112%;letter-spacing:-.02em}
+.stats span{display:block;margin-top:8px;font-size:14px;color:var(--mute);line-height:1.35}
 
-<br/>
+/* studio window */
+.studio{background:#252526;border:1px solid #0a0a0a;border-radius:10px;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.04),0 30px 60px -30px rgba(0,0,0,.8);font:13px/1.5 "JetBrains Mono",Consolas,monospace;color:#cccccc}
+.studio-bar{display:flex;align-items:stretch;background:#1b1b1c;border-bottom:1px solid #111;height:38px}
+.dots{display:flex;gap:7px;align-items:center;padding:0 14px}
+.dots i{width:11px;height:11px;border-radius:50%;background:#3a3a3c}
+.tab{display:flex;align-items:center;gap:7px;padding:0 16px;color:#8e8e8e;font-family:"Instrument Sans",sans-serif;font-size:13.5px;border-right:1px solid #111}
+.tab.on{background:#252526;color:#ececec;box-shadow:inset 0 2px 0 var(--gold)}
+.tab svg,.tree svg{width:14px;height:14px;flex:none}
+.studio-body{display:grid;grid-template-columns:158px minmax(0,1fr)}
+.tree{background:#2b2b2c;border-right:1px solid #1a1a1a;padding:10px 0;font-family:"Instrument Sans",sans-serif;font-size:13px;color:#c8c8c8}
+.tree p{margin:0 0 8px;padding:0 12px;font-size:12.5px;color:#8a8a8a;font-weight:600}
+.tree div{display:flex;align-items:center;gap:6px;height:24px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tree .sel{background:#0d4f8a;color:#fff}
+.code{padding:14px 14px 16px 0;overflow-x:auto;counter-reset:ln;tab-size:2;-moz-tab-size:2}
+.l{display:block;white-space:pre;min-height:1.5em}
+.l::before{counter-increment:ln;content:counter(ln);display:inline-block;width:2.4em;margin-right:1.1em;text-align:right;color:#5d5d5d}
+.k{color:#f86d7c}.b{color:#84d6f7}.s{color:#adf195}.n{color:#ffc600}.c{color:#808080;font-style:italic}.m{color:#fdfbac}.t{color:#84d6f7}
+.caret{display:inline-block;width:2px;height:1.15em;vertical-align:-.2em;margin-left:2px;background:#e6e6e6;animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.studio-foot{display:flex;justify-content:space-between;gap:12px;padding:7px 14px;background:#1b1b1c;border-top:1px solid #111;color:#7d7d7d;font-size:12.5px;font-family:"Instrument Sans",sans-serif}
 
-<table>
-  <tr>
-    <td align="center" width="190"><h3>6M+</h3><sub>VISITS ACROSS PROJECTS</sub></td>
-    <td align="center" width="190"><h3>25K+</h3><sub>FOLLOWERS ON TIKTOK</sub></td>
-    <td align="center" width="190"><h3>3 YEARS</h3><sub>SCRIPTING IN LUAU</sub></td>
-  </tr>
-</table>
+/* sections */
+section{padding:clamp(64px,8vw,112px) 0}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end;margin-bottom:44px}
+.head h2{font-size:clamp(32px,3.6vw,48px)}
+.head p{color:var(--mute);font-size:17px;max-width:32em;justify-self:end}
+.alt{background:var(--bg2);border-block:1px solid var(--line)}
 
+/* work */
+.work{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.card{display:flex;flex-direction:column;gap:14px;text-decoration:none}
+.media{position:relative;aspect-ratio:16/10;border-radius:10px;overflow:hidden;background:#000;border:1px solid var(--line)}
+.media img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:hover .media img{transform:scale(1.03)}
+.big{grid-column:span 2;grid-row:span 2}
+.big .media{aspect-ratio:auto;flex:1;min-height:320px}
+.cap{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+.cap h3{font-size:20px;font-weight:750}
+.big .cap h3{font-size:26px}
+.cap p{margin-top:5px;color:var(--mute);font-size:15px;line-height:1.45}
+.tag{flex:none;padding:4px 10px;border-radius:99px;font-size:12.5px;font-weight:600;background:var(--bg3);border:1px solid var(--line2);color:var(--mute);white-space:nowrap}
+.tag.lead{color:var(--gold);border-color:rgba(247,183,51,.35);background:rgba(247,183,51,.07)}
+.more{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:36px;color:var(--mute);font-size:15px}
+.more a{color:var(--ink);text-underline-offset:4px;text-decoration-color:var(--line2)}
+.more a:hover{color:var(--gold);text-decoration-color:var(--gold)}
+
+/* experience */
+.jobs{border-top:1px solid var(--line)}
+.job{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) 170px;gap:32px;padding:30px 0;border-bottom:1px solid var(--line);align-items:start}
+.job h3{font-size:24px}
+.role{margin-top:8px;color:var(--mute);font-size:15px}
+.role b{color:var(--ink);font-weight:600}
+.job>p{color:#d8cfc9;font-size:16.5px}
+.job>p strong{color:var(--gold);font-weight:600}
+.links{display:flex;flex-direction:column;gap:6px;align-items:flex-start;font-size:15px;font-weight:600}
+.links a{text-decoration:none;color:var(--ink)}
+.links a::after{content:" \2197";color:var(--dim)}
+.links a:hover{color:var(--gold)}
+.big-num{font:850 34px/1 Archivo,sans-serif;font-stretch:112%;color:var(--gold);letter-spacing:-.02em}
+.big-num small{display:block;margin-top:6px;font:500 13.5px/1.3 "Instrument Sans",sans-serif;color:var(--mute);letter-spacing:0}
+.job ul{margin:12px 0 0;padding-left:18px;color:#d8cfc9}
+.job li{margin-top:4px}
+
+/* services */
+.svc{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:56px}
+.svc-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line)}
+.svc-list div{padding:22px 24px 22px 0;border-bottom:1px solid var(--line)}
+.svc-list div:nth-child(even){padding-left:24px;border-left:1px solid var(--line)}
+.svc-list h3{font-size:18.5px;font-weight:750;font-stretch:105%}
+.svc-list p{margin-top:6px;color:var(--mute);font-size:15px;line-height:1.45}
+.panel{background:var(--bg3);border:1px solid var(--line);border-radius:12px;padding:28px}
+.panel h3{font-size:18px;font-weight:750;font-stretch:105%;margin-bottom:14px}
+.panel h3+ul{margin-bottom:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:30px}
+.chips span{padding:7px 12px;border-radius:7px;background:var(--bg);border:1px solid var(--line2);font-size:14px;font-weight:500}
+.chips span.hl{border-color:rgba(247,183,51,.45);color:var(--gold)}
+.ticks{list-style:none;margin:0;padding:0;display:grid;gap:11px}
+.ticks li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:10px;font-size:15.5px;line-height:1.45}
+.ticks svg{width:18px;height:18px;margin-top:2px;color:var(--gold)}
+
+/* pricing */
+.pricing{border:0}
+.pricing .head h2{color:#fff}
+.pricing .head p{color:rgba(255,255,255,.82)}
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.plan{display:flex;flex-direction:column;background:var(--bg);border-radius:14px;padding:clamp(26px,3vw,40px);border:1px solid rgba(0,0,0,.4)}
+.plan-top{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+.plan h3{font-size:30px}
+.plan .sub{margin-top:8px;color:var(--mute);font-size:15.5px}
+.price{margin:28px 0 6px;font:900 clamp(52px,6vw,72px)/.9 Archivo,sans-serif;font-stretch:115%;color:var(--gold);letter-spacing:-.03em}
+.per{color:var(--mute);font-size:15px}
+.plan .fit{margin:22px 0 24px;padding-bottom:24px;border-bottom:1px solid var(--line);font-size:16.5px}
+.plan .ticks{margin-bottom:32px}
+.plan .btn{margin-top:auto;align-self:flex-start}
+.terms{margin-top:28px;color:rgba(255,255,255,.88);font-size:15.5px}
+.terms b{color:#fff}
+
+/* faq */
+.faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:64px;align-items:start}
+.faq h2{font-size:clamp(32px,3.6vw,48px)}
+.faq-side p{margin:18px 0 26px;color:var(--mute);font-size:17px}
+details{border-bottom:1px solid var(--line)}
+details:first-child{border-top:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;font:750 20px/1.25 Archivo,sans-serif;font-stretch:108%;letter-spacing:-.01em}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;border:1px solid var(--line2);font:400 20px/1 "Instrument Sans",sans-serif;color:var(--mute);transition:transform .2s}
+details[open] summary::after{content:"\2212";color:var(--gold);border-color:var(--gold)}
+summary:hover{color:var(--gold)}
+.ans{padding:0 48px 24px 0;color:#d8cfc9;display:grid;gap:12px}
+.ans strong{color:var(--ink)}
+
+/* contact */
+.contact{padding-bottom:56px}
+.cta{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:56px;align-items:end;padding-bottom:56px;border-bottom:1px solid var(--line)}
+.cta h2{font-size:clamp(38px,5vw,64px);font-weight:850}
+.cta h2 em{font-style:normal;color:var(--gold)}
+.cta>div>p{margin-top:20px;color:var(--mute);font-size:18px;max-width:30em}
+.facts{display:grid;gap:0;border-top:1px solid var(--line)}
+.facts div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.facts dt{color:var(--dim);font-weight:600}
+.facts dd{margin:0}
+.facts .ctas{margin-top:24px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 32px;padding-top:28px;color:var(--dim);font-size:14.5px}
+footer nav{display:flex;flex-wrap:wrap;gap:22px}
+footer a{text-decoration:none;color:var(--mute)}
+footer a:hover{color:var(--gold)}
+
+@media (max-width:1100px){
+  .studio-body{grid-template-columns:minmax(0,1fr)}
+  .tree{display:none}
+  .code{padding-left:4px}
+}
+@media (max-width:960px){
+  .hero{padding:44px 0 0}
+  .hero::before{top:auto;width:100%;height:360px}
+  .hero .wrap{grid-template-columns:minmax(0,1fr);gap:48px}
+  .hero .studio{margin-bottom:48px}
+  .job{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}
+  .job .links,.job .big-num{grid-column:2}
+  .svc,.faq,.cta{grid-template-columns:minmax(0,1fr);gap:40px}
+  .work{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .big{grid-column:auto;grid-row:auto}
+  .big .media{aspect-ratio:16/10;flex:none;min-height:0}
+  .big .cap h3{font-size:20px}
+}
+@media (max-width:720px){
+  .nav ul{display:none}
+  .nav .btn{margin-left:auto}
+  .head{grid-template-columns:minmax(0,1fr);gap:14px}
+  .head p{justify-self:start}
+  .plans{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:600px){
+  body{font-size:16px}
+  .lede{font-size:17px}
+  .ctas .btn{flex:1 1 100%}
+  .stats div+div{padding-left:14px}
+  .stats span{font-size:13px}
+  .work{grid-template-columns:minmax(0,1fr)}
+  .job{grid-template-columns:minmax(0,1fr);gap:14px;padding:26px 0}
+  .job .links,.job .big-num{grid-column:auto}
+  .job .links{flex-direction:row;flex-wrap:wrap;gap:6px 18px}
+  .svc-list{grid-template-columns:minmax(0,1fr)}
+  .svc-list div:nth-child(even){padding-left:0;border-left:0}
+  .ans{padding-right:0}
+  summary{font-size:18px}
+  .facts div{grid-template-columns:minmax(0,1fr);gap:2px}
+  .studio-foot span+span{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .caret{animation:none}
+  .media img{transition:none}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-folder" viewBox="0 0 16 16"><path d="M1.5 3.5h4.2l1.4 1.5h7.4v8H1.5z" fill="#d9a441"/><path d="M1.5 6h13v7h-13z" fill="#e8b85a"/></symbol>
+  <symbol id="i-world" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="#4b9fe0"/><path d="M3.5 6c2 .8 3 0 4.5-1.6 1 .9 2.6 1 4.2.4M4 11c1.6-1 3.5-1 5 .3" stroke="#bfe3ff" stroke-width="1.2" fill="none"/></symbol>
+  <symbol id="i-box" viewBox="0 0 16 16"><path d="M8 1.5l6 3v7l-6 3-6-3v-7z" fill="#8a8f98"/><path d="M8 8.5l6-4M8 8.5v6M8 8.5l-6-4" stroke="#5c6068" stroke-width="1"/></symbol>
+  <symbol id="i-mod" viewBox="0 0 16 16"><path d="M3 1.5h7l3 3v10H3z" fill="#9f78f0"/><path d="M10 1.5v3h3" fill="#c7b0ff"/><path d="M5.5 8h5M5.5 10.5h5" stroke="#e9e0ff" stroke-width="1.2"/></symbol>
+  <symbol id="i-script" viewBox="0 0 16 16"><path d="M3 1.5h7l3 3v10H3z" fill="#5aa8f0"/><path d="M10 1.5v3h3" fill="#bfe0ff"/><path d="M5.5 8h5M5.5 10.5h5" stroke="#e4f2ff" stroke-width="1.2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 20 20"><rect x="6.5" y="6.5" width="10" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M13.5 4.5v-.5a1.5 1.5 0 0 0-1.5-1.5H5A1.5 1.5 0 0 0 3.5 4v7A1.5 1.5 0 0 0 5 12.5h.5" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 20 20"><path d="M5 10h10M11 5.5L15.5 10 11 14.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="ProrsoleDEV, back to top"><i>P</i><b>Prorsole<span>DEV</span></b></a>
+    <ul>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <a class="btn btn-gold" href="https://create.roblox.com/talent/creators/7624921" target="_blank" rel="noopener">Hire me</a>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <div class="status"><b></b>Open for commissions and part-time roles</div>
+      <h1>I build the systems that make <em>Roblox</em> games work.</h1>
+      <p class="lede">I'm <strong>Prorsole</strong>, a Roblox developer and advanced Luau scripter. Gameplay systems, backend and UI, written clean, modular and built to resist exploits and memory leaks.</p>
+      <div class="ctas">
+        <a class="btn btn-gold" href="https://create.roblox.com/talent/creators/7624921" target="_blank" rel="noopener">Hire me on Talent Hub <svg><use href="#i-arrow"/></svg></a>
+        <button class="btn btn-line copy-discord" type="button"><svg><use href="#i-copy"/></svg><span>Discord: prorsole.dev</span></button>
+      </div>
+      <div class="stats">
+        <div><strong>6M+</strong><span>visits across projects</span></div>
+        <div><strong>25K+</strong><span>followers on TikTok</span></div>
+        <div><strong>3+ yrs</strong><span>scripting in Luau</span></div>
+      </div>
+    </div>
+
+    <div class="studio" role="img" aria-label="A Luau module in a Roblox Studio style editor: a shop service that validates every purchase on the server and cleans up when players leave.">
+      <div class="studio-bar">
+        <div class="dots"><i></i><i></i><i></i></div>
+        <div class="tab on"><svg><use href="#i-mod"/></svg>ShopService</div>
+        <div class="tab"><svg><use href="#i-mod"/></svg>DataService</div>
+      </div>
+      <div class="studio-body">
+        <div class="tree">
+          <p>Explorer</p>
+          <div style="padding-left:12px"><svg><use href="#i-world"/></svg>Workspace</div>
+          <div style="padding-left:12px"><svg><use href="#i-box"/></svg>Players</div>
+          <div style="padding-left:12px"><svg><use href="#i-box"/></svg>ReplicatedStorage</div>
+          <div style="padding-left:28px"><svg><use href="#i-folder"/></svg>Shared</div>
+          <div style="padding-left:12px"><svg><use href="#i-box"/></svg>ServerScriptService</div>
+          <div style="padding-left:28px"><svg><use href="#i-folder"/></svg>Services</div>
+          <div style="padding-left:44px"><svg><use href="#i-mod"/></svg>DataService</div>
+          <div class="sel" style="padding-left:44px"><svg><use href="#i-mod"/></svg>ShopService</div>
+          <div style="padding-left:44px"><svg><use href="#i-mod"/></svg>Items</div>
+          <div style="padding-left:28px"><svg><use href="#i-script"/></svg>Main</div>
+          <div style="padding-left:12px"><svg><use href="#i-box"/></svg>StarterGui</div>
+          <div style="padding-left:12px"><svg><use href="#i-box"/></svg>StarterPlayer</div>
+        </div>
+        <div class="code">
+<span class="l"><span class="k">local</span> Players = <span class="b">game</span>:<span class="m">GetService</span>(<span class="s">"Players"</span>)</span>
+<span class="l"><span class="k">local</span> Items = <span class="b">require</span>(<span class="b">script</span>.Parent.Items)</span>
+<span class="l"></span>
+<span class="l"><span class="k">local</span> Shop = {}</span>
+<span class="l">Shop.__index = Shop</span>
+<span class="l"></span>
+<span class="l"><span class="k">function</span> Shop.<span class="m">new</span>(data)</span>
+<span class="l">	<span class="k">local</span> <span class="k">self</span> = <span class="b">setmetatable</span>({}, Shop)</span>
+<span class="l">	<span class="k">self</span>._data, <span class="k">self</span>._last = data, {}</span>
+<span class="l">	Players.PlayerRemoving:<span class="m">Connect</span>(<span class="k">function</span>(plr)</span>
+<span class="l">		<span class="k">self</span>._last[plr] = <span class="k">nil</span> <span class="c">-- no memory leaks</span></span>
+<span class="l">	<span class="k">end</span>)</span>
+<span class="l">	<span class="k">return</span> <span class="k">self</span></span>
+<span class="l"><span class="k">end</span></span>
+<span class="l"></span>
+<span class="l"><span class="k">function</span> Shop:<span class="m">Buy</span>(plr: <span class="t">Player</span>, id: <span class="t">string</span>): <span class="t">boolean</span></span>
+<span class="l">	<span class="k">local</span> last = <span class="k">self</span>._last[plr] <span class="k">or</span> <span class="n">0</span></span>
+<span class="l">	<span class="k">if</span> <span class="b">os</span>.<span class="m">clock</span>() - last &lt; <span class="n">0.25</span> <span class="k">then return false end</span></span>
+<span class="l">	<span class="k">self</span>._last[plr] = <span class="b">os</span>.<span class="m">clock</span>()</span>
+<span class="l"></span>
+<span class="l">	<span class="k">local</span> item = Items[id]</span>
+<span class="l">	<span class="k">local</span> profile = <span class="k">self</span>._data:<span class="m">Get</span>(plr)</span>
+<span class="l">	<span class="k">if not</span> (item <span class="k">and</span> profile) <span class="k">then return false end</span></span>
+<span class="l">	<span class="k">if</span> profile.Cash &lt; item.Price <span class="k">then return false end</span></span>
+<span class="l"></span>
+<span class="l">	<span class="c">-- the server decides, never the client</span></span>
+<span class="l">	profile.Cash -= item.Price</span>
+<span class="l">	<span class="b">table</span>.<span class="m">insert</span>(profile.Owned, id)</span>
+<span class="l">	<span class="k">return true</span></span>
+<span class="l"><span class="k">end</span><span class="caret"></span></span>
+        </div>
+      </div>
+      <div class="studio-foot"><span>ServerScriptService.Services.ShopService</span><span>Luau · strict</span></div>
+    </div>
+  </div>
 </div>
 
-## About
-
-I build the systems that make Roblox games work — from backend architecture to the UI players interact with. My code is **clean, modular and optimized**, structured to resist exploits and avoid memory leaks, and I adapt quickly to existing codebases.
-
-I also share my dev process on [TikTok](https://www.tiktok.com/@prorsole.dev).
-
-## Toolkit
-
-<img src="https://skillicons.dev/icons?i=lua,vscode,git,github&theme=dark" height="40" alt="Lua, VS Code, Git, GitHub"/>
-
-`Luau` &nbsp; `OOP Architectures` &nbsp; `Rojo` &nbsp; `Knit` &nbsp; `Roblox Studio`
-
-## Experience
-
-<table>
-  <tr>
-    <td width="50%" valign="top">
-
-**An Average Tycoon**<br/>
-<sub>LEAD SCRIPTER · SYNDICATEDBUILDERS · 2026</sub>
-
-Designed the game's core systems across frontend and backend, plus bug fixing and architecture. The game has passed **6M visits** with an active player base.
-
-[Play](https://www.roblox.com/games/92236982129943/An-Average-Tycoon-Anniversary) · [Group](https://www.roblox.com/communities/33484527/SyndicatedBuilders#!/about) · [Discord](https://discord.gg/ATjNKGjGJ)
-
-</td>
-    <td width="50%" valign="top">
-
-**Disaster Rush**<br/>
-<sub>SOLO DEVELOPER · SCPROLE STUDIOS · 2025 – 2026</sub>
-
-Built 100% solo: scripting, VFX, SFX, GFX and modeling. Founded **SCProle Studios** alongside it.
-
-<br/>
-
-[Play](https://www.roblox.com/games/120208930429609/Disaster-Rush-X2-MONEY) · [Group](https://www.roblox.com/communities/33768782/SCProle-Studios#!/about)
-
-</td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-
-**2D World Simulation**<br/>
-<sub>SOLO DEVELOPER · PERSONAL PROJECT</sub>
-
-A 2D world-simulation sandbox inspired by World Blox, built **100% solo**.
-
-</td>
-    <td width="50%" valign="top">
-
-**Marvel Champions**<br/>
-<sub>LEAD SCRIPTER · CONTRACT</sub>
-
-Hired to build **all of the game's core systems**, along with the loading screen and character select UI.
-
-</td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-
-**Puerto Rico Wanted**<br/>
-<sub>COMMISSION · INTRO &amp; MAP</sub>
-
-Commissioned to create the game's intro sequence and map.
-
-</td>
-    <td width="50%" valign="top">
-
-**Commissions**<br/>
-<sub>COMMISSIONS · SYSTEMS</sub>
-
-- **Global Announcements** — chat command that broadcasts a server-wide message
-- **Likes Leaderboard** — live top-likes board with player profile card
-
-</td>
-  </tr>
-</table>
-
-## Showcase
-
-<table>
-  <tr>
-    <td width="50%" align="center"><img src="assets/disaster-rush.gif" width="100%" alt="Disaster Rush — Robot Patrol disaster"/><br/><b>Disaster Rush</b><br/><sub>Robot Patrol disaster · solo project</sub></td>
-    <td width="50%" align="center"><img src="assets/world-blox.png" width="100%" alt="2D world simulation inspired by World Blox"/><br/><b>2D World Simulation</b><br/><sub>Inspired by World Blox · solo project</sub></td>
-  </tr>
-  <tr>
-    <td width="50%" align="center"><img src="assets/marvel-champions.gif" width="100%" alt="Marvel Champions — loading screen and character select"/><br/><b>Marvel Champions</b><br/><sub>Loading screen &amp; character select UI</sub></td>
-    <td width="50%" align="center"><img src="assets/puerto-rico-wanted.gif" width="100%" alt="Puerto Rico Wanted — intro sequence"/><br/><b>Puerto Rico Wanted</b><br/><sub>Intro &amp; loading sequence · commission</sub></td>
-  </tr>
-  <tr>
-    <td width="50%" align="center"><img src="assets/global-messages.gif" width="100%" alt="Server-wide announcement system"/><br/><b>Global Announcements</b><br/><sub>Chat command → server-wide message · commission</sub></td>
-    <td width="50%" align="center"><img src="assets/likes-leaderboard.gif" width="100%" alt="Live top-likes leaderboard"/><br/><b>Likes Leaderboard</b><br/><sub>Live top-likes board &amp; profile card · commission</sub></td>
-  </tr>
-</table>
-
-**More videos →** [01](https://www.tiktok.com/@prorsole.dev/video/7591986043063127316) · [02](https://www.tiktok.com/@prorsole.dev/video/7583445317203315988) · [03](https://www.tiktok.com/@prorsole.dev/video/7581683648282348820) · [04](https://www.tiktok.com/@prorsole.dev/video/7569742750715776277) · [05](https://www.tiktok.com/@prorsole.dev/video/7624342040746216724) · [more on TikTok](https://www.tiktok.com/@prorsole.dev)
-
-## Services
-
-`Gameplay Systems` &nbsp; `Backend & Data` &nbsp; `UI Scripting` &nbsp; `Bug Fixing & Debugging` &nbsp; `Optimization` &nbsp; `Existing Codebases` &nbsp; `Full Game Scripting`
-
-## Packages
-
-<table>
-  <tr>
-    <td width="50%" valign="top">
-
-### Essential
-<sub>SIMPLE, FOCUSED, EFFECTIVE</sub>
-
-<h2>$25+</h2>
-<sub>TASK-BASED PAYMENT</sub>
-
-Perfect for specific tasks, individual systems, and smaller development needs.
-
-**You'll get**
-
-- Small bug fixes and debugging
-- Development of individual systems
-- UI scripting and gameplay features
-- Existing code improvements and optimization
-- Full game scripting paid in milestones
-- All services listed in [Services](#services)
-
-</td>
-    <td width="50%" valign="top">
-
-### Elevate
-<sub>DEDICATED DEVELOPMENT, BUILT TO SCALE</sub>
-
-<h2>$200+</h2>
-<sub>MONTHLY PAYMENT</sub>
-
-Best for established projects and teams looking for a reliable long-term developer.
-
-**You'll get**
-
-- Ongoing development and new features
-- Bug fixing and system maintenance
-- Continuous improvements and optimization
-- Daily or scheduled collaboration with your team, depending on availability
-- Long-term technical support
-- Weekly payment arrangements can also be discussed
-- All services listed in [Services](#services)
-
-</td>
-  </tr>
-</table>
-
-## FAQ
-
-<details open>
-<summary><b>Why me?</b></summary>
-<br/>
-
-I have **3+ years** of experience developing games in Roblox Studio, with a strong focus on Luau scripting, backend development, and gameplay systems.
-
-I've worked as **Lead Scripter on AAT**, a game with over **6 million visits**, where I contributed to core systems, data management, architecture, and gameplay features.
-
-I also develop my own projects, building modular systems, debugging, and working with existing codebases. I prioritize clean, maintainable code and reliable implementations — and I'm always willing to learn, adapt, and find the best solution for each project.
-
-</details>
-
-<details>
-<summary><b>Do you take Robux?</b></summary>
-<br/>
-
-Yes, I can accept Robux depending on the project and payment method, though **USD is generally preferred**. Payment terms are discussed and agreed upon before starting any work.
-
-</details>
-
-<details>
-<summary><b>Do you take % (revenue share)?</b></summary>
-<br/>
-
-I generally prefer fixed payments over revenue share alone. However, I'm open to percentage-based agreements when they include a **reasonable upfront payment** and the project has a clear scope and potential.
-
-</details>
-
-<details>
-<summary><b>Can you work with old code?</b></summary>
-<br/>
-
-Absolutely. I can work with existing codebases, understand their structure, fix bugs, improve performance, and implement new features. I'm comfortable with different frameworks and coding styles — if a major refactor is necessary, we'll discuss it beforehand.
-
-</details>
-
-<details>
-<summary><b>Can you work with teams?</b></summary>
-<br/>
-
-Yes. I've worked alongside other developers and understand the importance of communication, collaboration, and consistent code standards. I'm comfortable coordinating with programmers, builders, modelers, UI designers, and other team members to integrate systems and keep development organized.
-
-</details>
-
-## Let's Work Together
-
-Open for **commissions** of any kind of system, and for **part-time** or **full-time** roles when the game's vision, design and compensation are the right fit.
-
-- **Availability** — usually from 4 PM Chile time; university before that
-- **Languages** — native Spanish, fluent written English (I prefer text over voice calls)
-- **Contact** — [Roblox Talent Hub](https://create.roblox.com/talent/creators/7624921) or Discord **`prorsole.dev`**, where I'm happy to share more samples of my work
-
-<div align="center">
-<br/>
-
-[![Hire me](https://img.shields.io/badge/Hire_me_on_Talent_Hub-F7B733?style=for-the-badge&logo=roblox&logoColor=black)](https://create.roblox.com/talent/creators/7624921)
-
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:8B0000,45:3A0A0A,100:0B0B0F&height=6&section=footer" width="100%" alt=""/>
-
-</div>
+<!-- WORK -->
+<section id="work">
+  <div class="wrap">
+    <div class="head">
+      <h2>Selected work</h2>
+      <p>Solo games, lead scripting roles and commissions. Clips recorded in-game.</p>
+    </div>
+    <div class="work">
+      <a class="card big" href="https://www.roblox.com/games/120208930429609/Disaster-Rush-X2-MONEY" target="_blank" rel="noopener">
+        <div class="media"><img src="https://raw.githubusercontent.com/DetosDEV/DetosDEV/main/assets/disaster-rush.gif" alt="Disaster Rush gameplay: the Robot Patrol disaster"></div>
+        <div class="cap"><div><h3>Disaster Rush</h3><p>Robot Patrol disaster. Scripting, VFX, SFX, GFX and modeling, all built solo.</p></div><span class="tag lead">Solo game</span></div>
+      </a>
+      <div class="card">
+        <div class="media"><img src="https://raw.githubusercontent.com/DetosDEV/DetosDEV/main/assets/marvel-champions.gif" alt="Marvel Champions loading screen and character select" loading="lazy"></div>
+        <div class="cap"><div><h3>Marvel Champions</h3><p>Loading screen and character select UI.</p></div><span class="tag lead">Lead scripter</span></div>
+      </div>
+      <div class="card">
+        <div class="media"><img src="https://raw.githubusercontent.com/DetosDEV/DetosDEV/main/assets/puerto-rico-wanted.gif" alt="Puerto Rico Wanted intro sequence" loading="lazy"></div>
+        <div class="cap"><div><h3>Puerto Rico Wanted</h3><p>Intro and loading sequence.</p></div><span class="tag">Commission</span></div>
+      </div>
+      <div class="card">
+        <div class="media"><img src="https://raw.githubusercontent.com/DetosDEV/DetosDEV/main/assets/world-blox.png" alt="2D world simulation sandbox inspired by World Blox" loading="lazy"></div>
+        <div class="cap"><div><h3>2D World Simulation</h3><p>Sandbox inspired by World Blox.</p></div><span class="tag lead">Solo game</span></div>
+      </div>
+      <div class="card">
+        <div class="media"><img src="https://raw.githubusercontent.com/DetosDEV/DetosDEV/main/assets/global-messages.gif" alt="Chat command sending a server-wide announcement" loading="lazy"></div>
+        <div class="cap"><div><h3>Global Announcements</h3><p>Chat command that broadcasts a server-wide message.</p></div><span class="tag">Commission</span></div>
+      </div>
+      <div class="card">
+        <div class="media"><img src="https://raw.githubusercontent.com/DetosDEV/DetosDEV/main/assets/likes-leaderboard.gif" alt="Live top-likes leaderboard with profile card" loading="lazy"></div>
+        <div class="cap"><div><h3>Likes Leaderboard</h3><p>Live top-likes board with a player profile card.</p></div><span class="tag">Commission</span></div>
+      </div>
+    </div>
+    <div class="more">More clips on TikTok:
+      <a href="https://www.tiktok.com/@prorsole.dev/video/7591986043063127316" target="_blank" rel="noopener">Clip 1</a>
+      <a href="https://www.tiktok.com/@prorsole.dev/video/7583445317203315988" target="_blank" rel="noopener">Clip 2</a>
+      <a href="https://www.tiktok.com/@prorsole.dev/video/7581683648282348820" target="_blank" rel="noopener">Clip 3</a>
+      <a href="https://www.tiktok.com/@prorsole.dev/video/7569742750715776277" target="_blank" rel="noopener">Clip 4</a>
+      <a href="https://www.tiktok.com/@prorsole.dev/video/7624342040746216724" target="_blank" rel="noopener">Clip 5</a>
+      <a href="https://www.tiktok.com/@prorsole.dev" target="_blank" rel="noopener">All videos</a>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" class="alt">
+  <div class="wrap">
+    <div class="head">
+      <h2>Experience</h2>
+      <p>From leading the scripting on a 6M-visit tycoon to shipping a full game on my own.</p>
+    </div>
+    <div class="jobs">
+      <article class="job">
+        <div><h3>An Average Tycoon</h3><div class="role"><b>Lead Scripter</b> at SyndicatedBuilders, 2026</div></div>
+        <p>Designed the game's core systems across frontend and backend, plus bug fixing and architecture. The game has passed <strong>6M visits</strong> with an active player base.</p>
+        <div class="links">
+          <a href="https://www.roblox.com/games/92236982129943/An-Average-Tycoon-Anniversary" target="_blank" rel="noopener">Play</a>
+          <a href="https://www.roblox.com/communities/33484527/SyndicatedBuilders#!/about" target="_blank" rel="noopener">Group</a>
+          <a href="https://discord.gg/ATjNKGjGJ" target="_blank" rel="noopener">Discord</a>
+        </div>
+      </article>
+      <article class="job">
+        <div><h3>Disaster Rush</h3><div class="role"><b>Solo Developer</b> at SCProle Studios, 2025 to 2026</div></div>
+        <p>Built 100% solo: scripting, VFX, SFX, GFX and modeling. Founded <strong>SCProle Studios</strong> alongside it.</p>
+        <div class="links">
+          <a href="https://www.roblox.com/games/120208930429609/Disaster-Rush-X2-MONEY" target="_blank" rel="noopener">Play</a>
+          <a href="https://www.roblox.com/communities/33768782/SCProle-Studios#!/about" target="_blank" rel="noopener">Group</a>
+        </div>
+      </article>
+      <article class="job">
+        <div><h3>Marvel Champions</h3><div class="role"><b>Lead Scripter</b>, contract</div></div>
+        <p>Hired to build <strong>all of the game's core systems</strong>, along with the loading screen and character select UI.</p>
+      </article>
+      <article class="job">
+        <div><h3>2D World Simulation</h3><div class="role"><b>Solo Developer</b>, personal project</div></div>
+        <p>A 2D world-simulation sandbox inspired by World Blox, built 100% solo.</p>
+      </article>
+      <article class="job">
+        <div><h3>Puerto Rico Wanted</h3><div class="role"><b>Commission</b>, intro and map</div></div>
+        <p>Commissioned to create the game's intro sequence and map.</p>
+      </article>
+      <article class="job">
+        <div><h3>Commissions</h3><div class="role"><b>Systems</b> for different clients</div></div>
+        <div>
+          <p>Standalone systems delivered to spec, for example:</p>
+          <ul>
+            <li><b>Global Announcements</b>, a chat command that broadcasts a server-wide message</li>
+            <li><b>Likes Leaderboard</b>, a live top-likes board with player profile cards</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="wrap">
+    <div class="head">
+      <h2>Services</h2>
+      <p>Everything below is included in both packages, whether it's one task or a monthly role.</p>
+    </div>
+    <div class="svc">
+      <div class="svc-list">
+        <div><h3>Gameplay systems</h3><p>The core mechanics and features players interact with.</p></div>
+        <div><h3>Backend &amp; data</h3><p>Architecture, data management and server-side logic.</p></div>
+        <div><h3>UI scripting</h3><p>Menus, loading screens, leaderboards and HUDs.</p></div>
+        <div><h3>Bug fixing &amp; debugging</h3><p>Finding the real cause, not patching symptoms.</p></div>
+        <div><h3>Optimization</h3><p>Improving existing code for performance and stability.</p></div>
+        <div><h3>Existing codebases</h3><p>Fitting into your structure, framework and style.</p></div>
+        <div><h3>Full game scripting</h3><p>Complete games, paid in milestones.</p></div>
+        <div><h3>Team integration</h3><p>Working with your builders, modelers and UI designers.</p></div>
+      </div>
+      <aside class="panel">
+        <h3>Toolkit</h3>
+        <div class="chips">
+          <span class="hl">Luau</span><span class="hl">Roblox Studio</span><span>OOP architectures</span><span>Rojo</span><span>Knit</span><span>VS Code</span><span>Git &amp; GitHub</span>
+        </div>
+        <h3>How I work</h3>
+        <ul class="ticks">
+          <li><svg><use href="#i-check"/></svg>Clean, modular and maintainable code</li>
+          <li><svg><use href="#i-check"/></svg>Exploit-resistant: the server validates everything</li>
+          <li><svg><use href="#i-check"/></svg>No memory leaks, connections cleaned up</li>
+          <li><svg><use href="#i-check"/></svg>Quick to adapt to an existing codebase</li>
+          <li><svg><use href="#i-check"/></svg>Clear written communication, terms agreed up front</li>
+        </ul>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing" class="pricing grid-bg">
+  <div class="wrap">
+    <div class="head">
+      <h2>Packages</h2>
+      <p>One task or a long-term role. Final price depends on scope and is agreed before any work starts.</p>
+    </div>
+    <div class="plans">
+      <div class="plan">
+        <div class="plan-top"><div><h3>Essential</h3><p class="sub">Simple, focused, effective.</p></div></div>
+        <div class="price">$25+</div>
+        <div class="per">Task-based payment</div>
+        <p class="fit">Perfect for specific tasks, individual systems and smaller development needs.</p>
+        <ul class="ticks">
+          <li><svg><use href="#i-check"/></svg>Small bug fixes and debugging</li>
+          <li><svg><use href="#i-check"/></svg>Development of individual systems</li>
+          <li><svg><use href="#i-check"/></svg>UI scripting and gameplay features</li>
+          <li><svg><use href="#i-check"/></svg>Existing code improvements and optimization</li>
+          <li><svg><use href="#i-check"/></svg>Full game scripting paid in milestones</li>
+          <li><svg><use href="#i-check"/></svg><span>All services listed in <a href="#services">Services</a></span></li>
+        </ul>
+        <a class="btn btn-line" href="https://create.roblox.com/talent/creators/7624921" target="_blank" rel="noopener">Start a task <svg><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="plan">
+        <div class="plan-top"><div><h3>Elevate</h3><p class="sub">Dedicated development, built to scale.</p></div><span class="tag lead">Long-term</span></div>
+        <div class="price">$200+</div>
+        <div class="per">Monthly payment</div>
+        <p class="fit">Best for established projects and teams looking for a reliable long-term developer.</p>
+        <ul class="ticks">
+          <li><svg><use href="#i-check"/></svg>Ongoing development and new features</li>
+          <li><svg><use href="#i-check"/></svg>Bug fixing and system maintenance</li>
+          <li><svg><use href="#i-check"/></svg>Continuous improvements and optimization</li>
+          <li><svg><use href="#i-check"/></svg>Daily or scheduled collaboration with your team, depending on availability</li>
+          <li><svg><use href="#i-check"/></svg>Long-term technical support</li>
+          <li><svg><use href="#i-check"/></svg>Weekly payment arrangements can also be discussed</li>
+          <li><svg><use href="#i-check"/></svg><span>All services listed in <a href="#services">Services</a></span></li>
+        </ul>
+        <a class="btn btn-gold" href="https://create.roblox.com/talent/creators/7624921" target="_blank" rel="noopener">Discuss a monthly role <svg><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+    <p class="terms"><b>USD preferred.</b> Robux accepted depending on the project and payment method.</p>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="wrap faq">
+    <div class="faq-side">
+      <h2>Questions</h2>
+      <p>The things studios usually ask before we start. Anything else, message me on Discord.</p>
+      <button class="btn btn-line copy-discord" type="button"><svg><use href="#i-copy"/></svg><span>Discord: prorsole.dev</span></button>
+    </div>
+    <div>
+      <details open>
+        <summary>Why me?</summary>
+        <div class="ans">
+          <p>I have <strong>3+ years</strong> of experience developing games in Roblox Studio, with a strong focus on Luau scripting, backend development and gameplay systems.</p>
+          <p>I've worked as <strong>Lead Scripter on An Average Tycoon</strong>, a game with over 6 million visits, where I contributed to core systems, data management, architecture and gameplay features.</p>
+          <p>I also develop my own projects, building modular systems, debugging and working with existing codebases. I prioritize clean, maintainable code and reliable implementations, and I'm always willing to learn, adapt and find the best solution for each project.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Do you take Robux?</summary>
+        <div class="ans"><p>Yes, I can accept Robux depending on the project and payment method. However, <strong>USD payments are generally preferred</strong>. Payment terms are discussed and agreed upon before starting any work.</p></div>
+      </details>
+      <details>
+        <summary>Do you take a percentage?</summary>
+        <div class="ans"><p>I generally prefer fixed payments rather than revenue share alone. However, I'm open to percentage-based agreements when they include a <strong>reasonable upfront payment</strong> and the project has a clear scope and potential.</p></div>
+      </details>
+      <details>
+        <summary>Can you work with old code?</summary>
+        <div class="ans"><p>Absolutely. I can work with existing codebases, understand their structure, fix bugs, improve performance and implement new features.</p><p>I'm also comfortable with projects that use different frameworks or coding styles. If a major refactor is necessary, we'll discuss it beforehand.</p></div>
+      </details>
+      <details>
+        <summary>Can you work with teams?</summary>
+        <div class="ans"><p>Yes. I've worked alongside other developers and understand the importance of communication, collaboration and consistent code standards.</p><p>I'm comfortable coordinating with programmers, builders, modelers, UI designers and other team members to integrate systems and keep development organized.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact alt" id="contact">
+  <div class="wrap">
+    <div class="cta">
+      <div>
+        <h2>Have a system in mind? <em>Let's build it.</em></h2>
+        <p>Open for commissions of any kind of system, and for part-time or full-time roles when the game's vision, design and compensation are the right fit.</p>
+      </div>
+      <div>
+        <dl class="facts">
+          <div><dt>Availability</dt><dd>Usually from 4 PM Chile time. University before that.</dd></div>
+          <div><dt>Languages</dt><dd>Native Spanish, fluent written English. I prefer text over voice calls.</dd></div>
+          <div><dt>Contact</dt><dd>Roblox Talent Hub or Discord <b>prorsole.dev</b>, where I'm happy to share more samples of my work.</dd></div>
+        </dl>
+        <div class="ctas">
+          <a class="btn btn-gold" href="https://create.roblox.com/talent/creators/7624921" target="_blank" rel="noopener">Hire me on Talent Hub <svg><use href="#i-arrow"/></svg></a>
+          <button class="btn btn-line copy-discord" type="button"><svg><use href="#i-copy"/></svg><span>Copy Discord</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 ProrsoleDEV</span>
+      <nav aria-label="Social links">
+        <a href="https://create.roblox.com/talent/creators/7624921" target="_blank" rel="noopener">Talent Hub</a>
+        <a href="https://www.roblox.com/users/7624921/profile" target="_blank" rel="noopener">Roblox</a>
+        <a href="https://www.tiktok.com/@prorsole.dev" target="_blank" rel="noopener">TikTok</a>
+        <a href="https://www.youtube.com/@Prorsole" target="_blank" rel="noopener">YouTube</a>
+      </nav>
+    </div>
+  </footer>
+</section>
+
+</main>
+
+<script>
+{
+  const nav = document.getElementById('nav');
+  const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 8);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  const HANDLE = 'prorsole.dev';
+  document.querySelectorAll('.copy-discord').forEach((btn) => {
+    const label = btn.querySelector('span');
+    const original = label.textContent;
+    btn.addEventListener('click', async () => {
+      let ok = false;
+      try { await navigator.clipboard.writeText(HANDLE); ok = true; } catch (e) {
+        const ta = document.createElement('textarea');
+        ta.value = HANDLE; document.body.appendChild(ta); ta.select();
+        try { ok = document.execCommand('copy'); } catch (e2) {}
+        ta.remove();
+      }
+      label.textContent = ok ? 'Copied: ' + HANDLE : 'Discord: ' + HANDLE;
+      clearTimeout(btn._t);
+      btn._t = setTimeout(() => { label.textContent = original; }, 1800);
+    });
+  });
+}
+</script>
+</body>
+</html>

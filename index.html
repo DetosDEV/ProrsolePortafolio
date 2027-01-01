@@ -64,27 +64,29 @@ h3{font-size:clamp(26px,2.7vw,38px)}
 
 /* hero wall */
 .hero{background:var(--yellow);overflow:hidden;position:relative;z-index:2}
-.wall{--r:min(8.3vw,156px);--sh:calc(var(--r)*.1);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:repeat(6,var(--r));padding-top:calc(var(--sh) + 26px);
+.wall{--r:clamp(90px,7.4vw,150px);--sh:calc(var(--r)*.1);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:repeat(6,var(--r)) calc(var(--r)*.82);padding-top:calc(var(--sh) + 26px);
   grid-template-areas:
-  "t t t t t t t . f f f f"
-  "t t t t t t t g f f f f"
-  "t t t t t t t g d d v v"
-  "t t t t t t t g d d k k"
-  "s s s s a a a y y b b b"
-  "s s s s a a a o o b b b"}
-.intro{grid-area:t;align-self:center;padding:0 3vw 1.4vw var(--gut)}
-.intro h1{font-size:clamp(44px,6.1vw,112px);line-height:.94}
-.intro p{font-size:clamp(17px,1.4vw,22px);line-height:1.45;max-width:33em;margin:1.3em 0 1.5em;font-weight:500}
+  "t t t t t t g g g f f f"
+  "t t t t t t g g g f f f"
+  "t t t t t t g g g d d d"
+  "t t t t t t g g g d d d"
+  "s s s a a a r r r w w w"
+  "s s s a a a r r r w w w"
+  "v v v y y y k k k o o o"}
+.intro{grid-area:t;align-self:center;padding:0 0 1.2vw var(--gut)}
+.intro h1{font-size:clamp(44px,5.6vw,108px);line-height:.94}
+.intro p{font-size:clamp(17px,1.4vw,22px);line-height:1.45;max-width:31em;margin:1.1em 0 1.3em;font-weight:500}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
 .wall .brick{display:block;text-decoration:none;transition:transform .16s;z-index:1}
-.wall .f{z-index:5}.wall .v{z-index:4}.wall .d,.wall .k{z-index:3}.wall .y{z-index:2}
+.wall .f{z-index:5}.wall .d{z-index:4}.wall .pic1{z-index:3}.wall .say{z-index:2}
 .wall a.brick:hover{transform:translateY(calc(var(--sh)*-1.1))}
 .wall .brick img,.wall .brick video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .tab{position:absolute;left:0;bottom:6px;z-index:1;background:var(--c);padding:4px 12px 5px;font-weight:700;font-size:clamp(13px,1.05vw,16px);line-height:1.3}
-.wall .say{display:flex;flex-direction:column;justify-content:center;gap:.25em;padding:0 1.3vw .3vw;font-weight:600;font-size:clamp(13px,1.08vw,18px);line-height:1.2}
-.say b{font:400 clamp(25px,3.1vw,54px)/.9 var(--head)}
+.wall .say{display:flex;align-items:center;gap:.9em;padding:0 1.3vw .4vw var(--gut);font-weight:600;font-size:clamp(13.5px,1.12vw,18px);line-height:1.2}
+.wall .say+.say{padding-left:1.7vw}
+.say b{flex:none;font:400 clamp(25px,3.2vw,56px)/.9 var(--head)}
 .say.dark{color:var(--ink)}
-.axe{grid-area:g;align-self:end;justify-self:end;width:auto;max-width:none;height:calc(var(--r)*3.02);margin:0 .5vw calc(var(--sh) - 2px) 0;z-index:6;transform-origin:50% 100%}
+.axe{grid-area:g;align-self:end;justify-self:center;width:auto;max-width:none;height:calc(var(--r)*3.8);margin-bottom:calc(var(--sh) - 2px);z-index:6;transform-origin:50% 100%}
 @media (prefers-reduced-motion:no-preference){
   .wall .brick,.axe{animation:drop .5s cubic-bezier(.5,0,.85,.55) backwards;animation-delay:calc(var(--i)*70ms + 80ms)}
   .axe{animation:drop .5s cubic-bezier(.5,0,.85,.55) .86s backwards,settle .5s ease-out 1.36s}
@@ -95,26 +97,64 @@ h3{font-size:clamp(26px,2.7vw,38px)}
 /* colour fields: every section is a wider brick under the last one */
 .field{position:relative;overflow-x:clip;background:var(--c);color:#fff;padding:clamp(64px,8vw,124px) 0 clamp(76px,9vw,140px)}
 .field.lip::before{content:"";position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:14px;background:linear-gradient(90deg,transparent 19%,var(--c) 19% 81%,transparent 81%) 50% 0/60px 100%}
-.top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px 56px;align-items:end;margin-bottom:clamp(32px,4vw,56px)}
+.top{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px clamp(32px,5vw,84px);align-items:end;margin-bottom:clamp(28px,3vw,44px)}
 .top p{font-size:clamp(17px,1.35vw,20px);max-width:36em}
-.zoom{display:block;width:100%;cursor:zoom-in}
-.zoom img{width:100%;height:100%;object-fit:cover}
-.zoom:hover img{filter:brightness(1.07)}
 .note p{margin-top:14px;max-width:34em}
 .note .meta{font-weight:700}
 
-/* builds */
-.bleed img{height:clamp(240px,41.4vw,820px)}
-.pair{display:grid;gap:clamp(22px,3.4vw,52px);align-items:end}
-.pair.a{grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);margin-top:clamp(22px,3.4vw,52px)}
-.pair.b{grid-template-columns:minmax(0,2.1fr) minmax(0,1fr)}
-.shop{margin-top:clamp(64px,8vw,120px);position:relative}
-.shop .zoom{width:min(1500px,86vw);margin-top:max(0px,calc(190px - 11.5vw));margin-left:calc(50% - 50vw - 1vw)}
-.shop .note{position:absolute;right:0;top:0;width:min(330px,25vw)}
-.lab{margin-top:clamp(64px,8vw,120px)}
-.under{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);gap:8px clamp(22px,3.4vw,52px);margin-top:22px}
-.under p{max-width:44em}
-.air{margin-top:clamp(64px,8vw,120px)}
+/* showcases: a screen of turning cubes, and the bricks that drive it */
+#builds{padding-top:clamp(52px,5vw,76px)}
+.plate{padding:60px 0;background:radial-gradient(circle at 50% 44%,var(--hi) 0 27%,transparent 28.5%) 50% 0/60px 60px,radial-gradient(circle at 50% 52%,rgba(0,0,0,.2) 0 29%,transparent 31%) 50% 0/60px 60px,var(--lo)}
+.stage{position:relative;overflow:hidden;background:var(--dark);aspect-ratio:14/6}
+.stage img,.stage video,.stage canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.stage .m{visibility:hidden}
+.stage .m.on{visibility:visible}
+.stage canvas{pointer-events:none}
+.stage .full{position:absolute;inset:0;width:100%;cursor:zoom-in;outline-offset:-6px}
+.stage .hold{position:absolute;right:0;bottom:0;background:var(--ink);color:#fff;font-weight:700;font-size:15px;min-height:44px;min-width:84px;padding:0 16px}
+.stage .hold:hover{background:var(--yellow);color:var(--ink)}
+.picks{display:flex;container-type:inline-size}
+.pick{--c:var(--pc);flex:1 1 0;overflow:hidden;cursor:pointer;color:#fff}
+.pick::before{display:none}
+.pick .hit{display:block;text-align:left;font-weight:700;outline-offset:-5px}
+.pick .links{margin-top:8px}
+.pick.on{--c:var(--yellow);color:var(--ink);cursor:default}
+.pick .load{position:absolute;left:0;bottom:0;z-index:1;width:100%;height:6px;background:var(--ink);transform:scaleX(0);transform-origin:0 0}
+.auto .pick.on .load{animation:load var(--t,7s) linear forwards}
+.show.wait .load,.show.away .load,.picks:hover .load{animation-play-state:paused!important}
+@keyframes load{to{transform:scaleX(1)}}
+@media (prefers-reduced-motion:no-preference){
+  .stage img.on{animation:near 9s ease-out forwards}
+  @keyframes near{to{transform:scale(1.09)}}
+  .pick{transition:flex-grow .55s cubic-bezier(.3,.8,.3,1),background-color .25s}
+  .pick .more{transition:opacity .3s .2s}
+  .pick .hit img{transition:opacity .3s}
+}
+@media (min-width:1001px){
+  /* maps: bricks in a row under the screen */
+  .show.row .picks{height:172px}
+  .row .pick.on{flex-grow:3.4}
+  .row .hit{position:absolute;inset:0;width:100%}
+  .row .hit img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .row .hit b{position:absolute;left:0;bottom:6px;background:var(--pc);padding:4px 12px 5px;font-size:16px;line-height:1.3;white-space:nowrap}
+  .row .on .hit img{opacity:0}
+  .row .on .hit b{background:none;bottom:auto;top:18px;left:22px;padding:0;font:400 27px/1 var(--head)}
+  .row .more{position:absolute;left:22px;top:54px;width:calc(45.9cqw - 46px);opacity:0;visibility:hidden;font-size:16.5px;line-height:1.45}
+  .row .on .more{opacity:1;visibility:visible}
+}
+@media (min-width:1121px){
+  /* games: a tower of bricks beside the screen */
+  .show.side{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+  .side .stage{aspect-ratio:16/9}
+  .side .picks{flex-direction:column;height:0;min-height:100%}
+  .side .pick.on{flex-grow:3.5}
+  .side .hit{display:flex;align-items:center;gap:16px;width:100%;height:100%;font-size:17px}
+  .side .hit img{height:100%;width:auto;aspect-ratio:16/9;object-fit:cover}
+  .side .on .hit{height:auto;padding:16px 20px 0;font:400 clamp(21px,1.8vw,26px)/1 var(--head)}
+  .side .on .hit img{display:none}
+  .side .more{padding:8px 20px 0;width:100cqw;font-size:clamp(15px,1.15vw,16.5px);line-height:1.42;opacity:0}
+  .side .on .more{opacity:1}
+}
 
 /* models */
 .rack{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 clamp(8px,2vw,32px)}
@@ -127,18 +167,11 @@ h3{font-size:clamp(26px,2.7vw,38px)}
 .rack figcaption b{display:block;font-size:19px}
 
 /* scripts */
-.lead{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px clamp(28px,5vw,84px);align-items:end;padding-bottom:clamp(48px,6vw,84px)}
+.lead{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px clamp(28px,5vw,84px);align-items:end;padding:clamp(12px,2.4vw,36px) 0 clamp(40px,4.5vw,64px)}
 .lead .big{font:400 clamp(104px,19vw,290px)/.74 var(--head);margin-left:-.03em}
 .lead .big small{display:block;font:700 clamp(17px,1.5vw,22px)/1.3 "Hanken Grotesk",sans-serif;margin:1.3em 0 0 .2em}
 .links{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:16px;font-weight:700}
-.clip{background:#0a1a28;aspect-ratio:16/9;width:100%;object-fit:cover}
-.clips{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(32px,3.6vw,52px) clamp(16px,2vw,28px);margin-top:clamp(48px,6vw,84px)}
-.clips figure{grid-column:span 2}
-.clips .w{grid-column:span 3}
-.clips figcaption{margin-top:14px}
-.clips h3{font-size:clamp(21px,1.9vw,27px)}
-.clips p{margin-top:6px}
-.tik{margin-top:44px;font-weight:600;display:flex;flex-wrap:wrap;gap:6px 20px}
+.tik{margin-top:34px;font-weight:600;display:flex;flex-wrap:wrap;gap:6px 20px}
 .src{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.75fr);gap:28px clamp(28px,4vw,64px);margin-top:clamp(64px,8vw,112px);align-items:start}
 .src ul{margin-top:20px;display:grid;gap:14px}
 .src li{padding-left:18px;border-left:4px solid var(--yellow)}
@@ -203,41 +236,64 @@ details div{padding:0 44px 26px 0;display:grid;gap:12px;max-width:46em}
 
 dialog{border:0;padding:0;background:none;max-width:96vw;max-height:94vh;margin:auto}
 dialog::backdrop{background:rgba(10,10,10,.9)}
-dialog img{max-width:96vw;max-height:86vh}
+dialog img,dialog video{display:block;max-width:96vw;max-height:86vh;min-width:min(960px,96vw)}
 dialog button{display:block;margin:12px auto 0;background:#fff;color:var(--ink);font-weight:700;padding:11px 24px;border-radius:5px}
 .toast{position:fixed;left:50%;bottom:26px;z-index:30;translate:-50% 0;background:var(--ink);color:#fff;font-weight:700;padding:15px 24px;border-radius:5px;box-shadow:0 0 0 3px #fff;max-width:calc(100% - 32px);visibility:hidden;opacity:0;transition:opacity .15s,visibility .15s}
 .toast.on{visibility:visible;opacity:1}
 
 @media (max-width:1120px){
-  .wall{--r:13.5vw;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:auto repeat(8,var(--r));padding-top:34px;
+  .wall{--r:14.2vw;--sh:10px;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:auto repeat(6,var(--r)) repeat(2,calc(var(--r)*.8));padding-top:34px;
     grid-template-areas:
     "t t t t t t"
-    "f f f f g g"
-    "f f f f g g"
-    "v v v k k k"
-    "s s s s d d"
-    "s s s s d d"
-    "y y y o o o"
-    "a a b b b b"
-    "a a b b b b"}
+    "f f f g g g"
+    "f f f g g g"
+    "d d d s s s"
+    "d d d s s s"
+    "a a a r r r"
+    "a a a r r r"
+    "v v v y y y"
+    "k k k o o o"}
+  .wall .w1{display:none}
   .intro{padding:0 var(--gut) calc(var(--sh) + 34px)}
   .intro h1{font-size:clamp(46px,10.6vw,92px)}
   .intro p{font-size:18px}
-  .wall .say{padding:0 16px 4px;font-size:clamp(13.5px,2.1vw,18px)}
-  .say b{font-size:clamp(25px,5.4vw,50px)}
-  .axe{height:calc(var(--r)*2.75);margin-right:0;justify-self:center}
-  .wall .f{z-index:7}.wall .v,.wall .k{z-index:5}.axe{z-index:8}.wall .s1,.wall .d{z-index:4}.wall .y,.wall .o{z-index:3}
-  .shop .note{position:static;width:auto;margin-bottom:26px}
-  .shop .zoom{width:104vw;margin-top:0;margin-left:calc(50% - 52vw)}
+  .wall .say{padding:0 12px 4px 16px;font-size:clamp(13.5px,2.1vw,18px)}
+  .say b{font-size:clamp(24px,5.2vw,50px)}
+  .axe{height:calc(var(--r)*2.5)}
+  .wall .d,.wall .s1{z-index:4}
+  /* bricks stack under the screen and open like a list */
+  .show.side .picks{flex-direction:column}
+  .side .pick{flex:none}
+}
+@media (max-width:1120px){
+  .side .stage{aspect-ratio:16/9;position:sticky;top:60px;z-index:3}
+  .side .hit{display:flex;align-items:center;gap:16px;width:100%;height:64px;font-size:18px}
+  .side .hit img{height:100%;width:auto;aspect-ratio:16/9;object-fit:cover}
+  .side .on .hit{height:auto;padding:18px 20px 0;font:400 25px/1 var(--head)}
+  .side .on .hit img{display:none}
+  .side .more{display:none;padding:10px 20px 26px;max-width:42em}
+  .side .on .more{display:block}
 }
 @media (max-width:1000px){
+  .row .hit{display:flex;align-items:center;gap:16px;width:100%;height:64px;font-size:18px}
+  .row .hit img{height:100%;width:auto;aspect-ratio:16/9;object-fit:cover}
+  .row .on .hit{height:auto;padding:18px 20px 0;font:400 25px/1 var(--head)}
+  .row .on .hit img{display:none}
+  .row .more{display:none;padding:10px 20px 26px;max-width:42em}
+  .row .on .more{display:block}
+  .stage,.side .stage{aspect-ratio:16/9}
+  .row .stage{position:sticky;top:60px;z-index:3}
+  .show.row .picks{flex-direction:column}
+  .row .pick{flex:none}
   .top,.src,.how,.faq{grid-template-columns:minmax(0,1fr)}
   .ways{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:760px){
   body{font-size:16.5px}
-  .wall{--r:17.5vw;--sh:8px}
-  .axe{height:calc(var(--r)*2.3)}
+  .wall{--sh:8px;grid-template-rows:auto repeat(6,var(--r)) repeat(2,calc(var(--r)*1.15))}
+  .plate{padding:30px 0;background-size:30px 30px,30px 30px,auto}
+  .stage{aspect-ratio:4/3}
+  .plate .wrap{width:calc(100% - 30px)}
   .xs{display:none}
   .rack figcaption b{font-size:16.5px}
   .bar nav{position:absolute;top:60px;left:0;right:0;background:var(--ink);padding:6px var(--gut) 20px;flex-direction:column;gap:0;display:none}
@@ -245,11 +301,9 @@ dialog button{display:block;margin:12px auto 0;background:#fff;color:var(--ink);
   .bar nav a{font-size:21px;padding:12px 0;border-bottom:1px solid #444}
   .bar .wrap{gap:14px}
   .menu{display:block;font-weight:700;min-height:44px;padding:0 6px}
-  .pair.a,.pair.b,.under,.lead{grid-template-columns:minmax(0,1fr)}
-  .pair.a .note{order:2}
+  .lead{grid-template-columns:minmax(0,1fr)}
   .rack{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 12px}
   .spin{height:96vw;max-height:520px}
-  .clips figure,.clips .w{grid-column:1/-1}
   pre{margin-inline:calc(var(--gut)*-1);padding:22px var(--gut);font-size:13px}
   .stack{grid-template-columns:minmax(0,1fr);grid-auto-rows:auto}
   .stack>div:first-child{grid-column:1;grid-row:auto;padding:0 0 8px}
@@ -301,59 +355,65 @@ dialog button{display:block;margin:12px auto 0;background:#fff;color:var(--ink);
       </div>
     </div>
 
-    <a class="brick f" href="#builds" style="grid-area:f;--c:var(--green);--n:8;--i:9"><img src="assets/builds/forest-entrance.webp" alt="Entrance of a stud-style forest map, with market stalls under a wooden sign" style="object-position:50% 60%"><span class="tab">Forest map</span></a>
-    <a class="brick d" href="#scripts" style="grid-area:d;--c:var(--blue);--n:4;--i:6"><video src="assets/clips/disaster-rush.mp4" poster="assets/clips/disaster-rush.webp" muted loop playsinline preload="none" aria-label="Disaster Rush gameplay"></video><span class="tab">Disaster Rush</span></a>
-    <a class="brick say v" href="#scripts" style="grid-area:v;--c:var(--red);--n:4;--i:8"><b>6M+</b>visits across projects</a>
-    <a class="brick say k" href="https://www.tiktok.com/@prorsole.dev" target="_blank" rel="noopener" style="grid-area:k;--c:var(--ink);--n:4;--i:7"><b>25K+</b>followers on TikTok</a>
+    <a class="brick f" href="#builds" data-go="forest" style="grid-area:f;--c:var(--green);--n:6;--i:10"><img src="assets/builds/forest-entrance.webp" alt="Entrance of a stud-style forest map, with market stalls under a wooden sign"><span class="tab">Forest map</span></a>
+    <a class="brick d" href="#scripts" data-go="disaster-rush" style="grid-area:d;--c:var(--blue);--n:6;--i:9"><video src="assets/clips/disaster-rush.mp4" poster="assets/clips/disaster-rush.webp" muted loop playsinline preload="none" aria-label="Disaster Rush gameplay"></video><span class="tab">Disaster Rush</span></a>
 
-    <a class="brick s1" href="#sector" style="grid-area:s;--c:var(--green);--n:8;--i:1"><img src="assets/builds/sector-b2.webp" alt="Sector B-2, an industrial lab hall with glowing green tanks"><span class="tab">Sector B-2</span></a>
-    <a class="brick a1" href="#airport" style="grid-area:a;--c:var(--green);--n:6;--i:2"><img src="assets/builds/airport.webp" alt="Airport terminal with a full car park in front" style="object-position:80% 50%"><span class="tab">Airport</span></a>
-    <a class="brick say y" href="#scripts" style="grid-area:y;--c:var(--blue);--n:4;--i:5"><b>3+</b>years scripting in Luau</a>
-    <a class="brick say o" href="#contact" style="grid-area:o;--c:var(--green);--n:4;--i:3"><b>Open</b><span>for commissions<span class="xs"> and part-time roles</span></span></a>
-    <a class="brick b1" href="#builds" style="grid-area:b;--c:var(--green);--n:6;--i:4"><img src="assets/builds/forest-above.webp" alt="The forest map seen from above" style="object-position:55% 50%"><span class="tab">Forest from above</span></a>
+    <a class="brick pic1 s1" href="#builds" data-go="sector" style="grid-area:s;--c:var(--green);--n:6;--i:5"><img src="assets/builds/sector-b2.webp" alt="Sector B-2, an industrial lab hall with glowing green tanks"><span class="tab">Sector B-2</span></a>
+    <a class="brick pic1 a1" href="#builds" data-go="airport" style="grid-area:a;--c:var(--green);--n:6;--i:6"><img src="assets/builds/airport.webp" alt="Airport terminal with a full car park in front" style="object-position:80% 50%"><span class="tab">Airport</span></a>
+    <a class="brick pic1 r1" href="#builds" data-go="red-dot" style="grid-area:r;--c:var(--green);--n:6;--i:7"><img src="assets/builds/red-dot-scene.webp" alt="Red-Dot, a brick gun shop with a round target sign on the roof"><span class="tab">Red-Dot</span></a>
+    <a class="brick pic1 w1" href="#scripts" data-go="world" style="grid-area:w;--c:var(--blue);--n:6;--i:8"><img src="assets/clips/world-simulation.webp" alt="2D world simulation with a kingdom on a tile map"><span class="tab">2D World Simulation</span></a>
+
+    <a class="brick say" href="#scripts" style="grid-area:v;--c:var(--red);--n:6;--i:1"><b>6M+</b><span>visits across projects</span></a>
+    <a class="brick say" href="#scripts" style="grid-area:y;--c:var(--blue);--n:6;--i:2"><b>3+</b><span>years scripting in Luau</span></a>
+    <a class="brick say" href="https://www.tiktok.com/@prorsole.dev" target="_blank" rel="noopener" style="grid-area:k;--c:var(--ink);--n:6;--i:3"><b>25K+</b><span>followers on TikTok</span></a>
+    <a class="brick say" href="#contact" style="grid-area:o;--c:var(--green);--n:6;--i:4"><b>Open</b><span>for commissions<span class="xs"> and part-time roles</span></span></a>
 
     <img class="axe" src="assets/guitars/hero.webp" alt="Sunburst electric guitar modeled in Blender" width="410" height="955">
   </div>
 </div>
 
 <!-- BUILDS -->
-<section class="field" id="builds" style="--c:var(--green)">
+<section class="field" id="builds" style="--c:var(--green);--lo:#22703e;--hi:#2f8c50;--dark:#15472a;--pc:#1b5c34">
   <div class="wrap top">
     <h2>Maps and buildings</h2>
-    <p>Made in Roblox Studio and Blender. Click any picture to see it full size.</p>
+    <p>Made in Roblox Studio and Blender. I also built the map for <a href="#scripts" data-go="puerto-rico">Puerto Rico Wanted</a>.</p>
   </div>
-  <button class="zoom bleed" type="button"><img src="assets/builds/forest-entrance.webp" width="1606" height="666" alt="Forest map entrance: a brick path leads under a sign that says Bosque, between two market stalls with bunting"></button>
-  <div class="wrap">
-    <div class="pair a">
-      <div class="note">
-        <h3>Forest map</h3>
-        <p>A stud-style map for a round-based game. You come in past the market stalls and the lit path. Behind the wall there's a treehouse, a ruin, a river and terraces that climb to the edge of the map.</p>
-      </div>
-      <button class="zoom" type="button"><img src="assets/builds/forest-above.webp" width="1606" height="666" loading="lazy" alt="The whole forest map from above, with the treehouse in the middle"></button>
-    </div>
-
-    <div class="shop" id="shop">
-      <div class="note">
-        <h3>Red-Dot gun shop</h3>
-        <p>A shop and shooting range with the inside done too: shelves, counters and a gun wall behind the glass. Modeled in Blender.</p>
-      </div>
-      <button class="zoom" type="button"><img src="assets/builds/red-dot.webp" width="1800" height="869" loading="lazy" alt="Red-Dot gun shop: brick storefront, crates outside and a round target sign on the roof"></button>
-    </div>
-
-    <div class="lab" id="sector">
-      <button class="zoom" type="button"><img src="assets/builds/sector-b2.webp" width="1671" height="941" loading="lazy" alt="Sector B-2: a lab hall with studded walls, yellow catwalk, steel beams and green tanks"></button>
-      <div class="under">
-        <h3>Sector B-2</h3>
-        <p>An industrial lab hall with a catwalk, a raised observation room and glowing tanks. 264 objects, all textured from a single 1024 px sheet.</p>
-      </div>
-    </div>
-
-    <div class="pair b air" id="airport">
-      <button class="zoom" type="button"><img src="assets/builds/airport.webp" width="1606" height="829" loading="lazy" alt="Ninoy Aquino International Airport terminal, elevated road, footbridge and car park"></button>
-      <div class="note">
-        <h3>Airport terminal</h3>
-        <p>Ninoy Aquino International Airport, with the elevated road, the footbridge, the highway and a full car park.</p>
-        <p>I also built the map for <a href="#puerto-rico">Puerto Rico Wanted</a>.</p>
+  <div class="plate">
+    <div class="wrap">
+      <div class="show row" aria-label="Maps and buildings">
+        <div class="stage">
+          <img class="m on" src="assets/builds/forest-entrance.webp" alt="Forest map entrance: a brick path leads under a sign that says Bosque, between two market stalls">
+          <canvas aria-hidden="true"></canvas>
+          <button class="full" type="button" aria-label="See it full size"></button>
+          <button class="hold" type="button">Pause</button>
+        </div>
+        <div class="picks">
+          <article class="brick pick on" data-k="forest" data-img="assets/builds/forest-entrance.webp" data-pos="50 62">
+            <button class="hit" type="button"><img src="assets/builds/forest-entrance.webp" alt="" loading="lazy"><b>Forest map</b></button>
+            <div class="more"><p>A stud-style map for a round-based game. You come in past the market stalls and the lit path, under the sign.</p></div>
+            <span class="load"></span>
+          </article>
+          <article class="brick pick" data-k="above" data-img="assets/builds/forest-above.webp" data-pos="50 60">
+            <button class="hit" type="button"><img src="assets/builds/forest-above.webp" alt="" loading="lazy"><b>From above</b></button>
+            <div class="more"><p>The same map, whole. Behind the wall there's a treehouse, a ruin, a river and terraces that climb to the edge.</p></div>
+            <span class="load"></span>
+          </article>
+          <article class="brick pick" data-k="sector" data-fit="contain" data-video="assets/builds/sector-b2-blender.mp4" data-poster="assets/builds/sector-b2-blender.webp" data-pos="50 50">
+            <button class="hit" type="button"><img src="assets/builds/sector-b2.webp" alt="" loading="lazy"><b>Sector B-2</b></button>
+            <div class="more"><p>An industrial lab hall with a catwalk, an observation room and glowing tanks. 264 objects, all textured from a single 1024 px sheet. Shown here open in Blender.</p></div>
+            <span class="load"></span>
+          </article>
+          <article class="brick pick" data-k="red-dot" data-img="assets/builds/red-dot-scene.webp" data-pos="50 50">
+            <button class="hit" type="button"><img src="assets/builds/red-dot-scene.webp" alt="" loading="lazy"><b>Red-Dot</b></button>
+            <div class="more"><p>A gun shop and shooting range with the inside done too: shelves, counters and a gun wall behind the glass. Modeled in Blender.</p></div>
+            <span class="load"></span>
+          </article>
+          <article class="brick pick" data-k="airport" data-img="assets/builds/airport.webp" data-pos="60 62">
+            <button class="hit" type="button"><img src="assets/builds/airport.webp" alt="" loading="lazy"><b>Airport</b></button>
+            <div class="more"><p>Ninoy Aquino International Airport, with the elevated road, the footbridge, the highway and a full car park.</p></div>
+            <span class="load"></span>
+          </article>
+        </div>
       </div>
     </div>
   </div>
@@ -376,7 +436,7 @@ dialog button{display:block;margin:12px auto 0;background:#fff;color:var(--ink);
 </section>
 
 <!-- SCRIPTS -->
-<section class="field lip" id="scripts" style="--c:var(--blue)">
+<section class="field lip" id="scripts" style="--c:var(--blue);--lo:#0b5c97;--hi:#1877bd;--dark:#083d65;--pc:#094b7c">
   <div class="wrap">
     <div class="top">
       <h2>Systems and games</h2>
@@ -397,27 +457,53 @@ dialog button{display:block;margin:12px auto 0;background:#fff;color:var(--ink);
       </div>
     </div>
 
-    <div class="pair b">
-      <video class="clip" src="assets/clips/disaster-rush.mp4" poster="assets/clips/disaster-rush.webp" muted loop playsinline preload="none" aria-label="Disaster Rush gameplay: dodging lasers in the Robot Patrol disaster"></video>
-      <div class="note">
-        <h3>Disaster Rush</h3>
-        <p class="meta">Solo developer at SCProle Studios, 2025 to 2026</p>
-        <p>I made all of it: scripting, VFX, SFX, GFX and modeling. I founded SCProle Studios alongside it. The clip is the Robot Patrol disaster.</p>
-        <div class="links">
-          <a href="https://www.roblox.com/games/120208930429609/Disaster-Rush-X2-MONEY" target="_blank" rel="noopener">Play</a>
-          <a href="https://www.roblox.com/communities/33768782/SCProle-Studios#!/about" target="_blank" rel="noopener">Group</a>
+  </div>
+  <div class="plate">
+    <div class="wrap">
+      <div class="show side" aria-label="Games and systems">
+        <div class="stage">
+          <img class="m on" src="assets/clips/disaster-rush.webp" alt="Disaster Rush gameplay: dodging lasers in the Robot Patrol disaster">
+          <canvas aria-hidden="true"></canvas>
+          <button class="full" type="button" aria-label="See it full size"></button>
+          <button class="hold" type="button">Pause</button>
+        </div>
+        <div class="picks">
+          <article class="brick pick on" data-k="disaster-rush" data-video="assets/clips/disaster-rush.mp4" data-pos="50 50">
+            <button class="hit" type="button"><img src="assets/clips/disaster-rush.webp" alt="" loading="lazy"><b>Disaster Rush</b></button>
+            <div class="more"><p>My own game, 2025 to 2026. I made all of it: scripting, VFX, SFX, GFX and modeling. I founded SCProle Studios alongside it.</p>
+            <div class="links"><a href="https://www.roblox.com/games/120208930429609/Disaster-Rush-X2-MONEY" target="_blank" rel="noopener">Play</a><a href="https://www.roblox.com/communities/33768782/SCProle-Studios#!/about" target="_blank" rel="noopener">Group</a></div></div>
+            <span class="load"></span>
+          </article>
+          <article class="brick pick" data-k="world" data-img="assets/clips/world-simulation.webp" data-pos="50 50">
+            <button class="hit" type="button"><img src="assets/clips/world-simulation.webp" alt="" loading="lazy"><b>2D World Simulation</b></button>
+            <div class="more"><p>Solo project. A world-simulation sandbox inspired by World Blox, with kingdoms that grow on their own map.</p></div>
+            <span class="load"></span>
+          </article>
+          <article class="brick pick" data-k="marvel" data-video="assets/clips/marvel-champions.mp4" data-pos="50 50">
+            <button class="hit" type="button"><img src="assets/clips/marvel-champions.webp" alt="" loading="lazy"><b>Marvel Champions</b></button>
+            <div class="more"><p>Lead Scripter on contract. All the core systems, plus the loading screen and character select.</p></div>
+            <span class="load"></span>
+          </article>
+          <article class="brick pick" data-k="puerto-rico" data-video="assets/clips/puerto-rico-wanted.mp4" data-pos="50 50">
+            <button class="hit" type="button"><img src="assets/clips/puerto-rico-wanted.webp" alt="" loading="lazy"><b>Puerto Rico Wanted</b></button>
+            <div class="more"><p>Commission. I made the intro sequence and the map.</p></div>
+            <span class="load"></span>
+          </article>
+          <article class="brick pick" data-k="announcements" data-video="assets/clips/global-announcements.mp4" data-pos="50 50">
+            <button class="hit" type="button"><img src="assets/clips/global-announcements.webp" alt="" loading="lazy"><b>Global Announcements</b></button>
+            <div class="more"><p>Commission. A chat command that sends a message to the whole server.</p></div>
+            <span class="load"></span>
+          </article>
+          <article class="brick pick" data-k="likes" data-video="assets/clips/likes-leaderboard.mp4" data-pos="50 50">
+            <button class="hit" type="button"><img src="assets/clips/likes-leaderboard.webp" alt="" loading="lazy"><b>Likes Leaderboard</b></button>
+            <div class="more"><p>Commission. A live top-likes board with player profile cards.</p></div>
+            <span class="load"></span>
+          </article>
         </div>
       </div>
     </div>
-
-    <div class="clips">
-      <figure class="w"><img class="clip" src="assets/clips/world-simulation.webp" width="960" height="540" loading="lazy" alt="2D world simulation with a kingdom spreading across a tile map"><figcaption><h3>2D World Simulation</h3><p>Solo project. A sandbox inspired by World Blox.</p></figcaption></figure>
-      <figure class="w" id="puerto-rico"><video class="clip" src="assets/clips/puerto-rico-wanted.mp4" poster="assets/clips/puerto-rico-wanted.webp" muted loop playsinline preload="none" aria-label="Puerto Rico Wanted intro sequence"></video><figcaption><h3>Puerto Rico Wanted</h3><p>Commission. The intro sequence and the map.</p></figcaption></figure>
-      <figure><video class="clip" src="assets/clips/marvel-champions.mp4" poster="assets/clips/marvel-champions.webp" muted loop playsinline preload="none" aria-label="Marvel Champions loading screen and character select"></video><figcaption><h3>Marvel Champions</h3><p>Lead Scripter on contract. All the core systems, plus the loading screen and character select.</p></figcaption></figure>
-      <figure><video class="clip" src="assets/clips/global-announcements.mp4" poster="assets/clips/global-announcements.webp" muted loop playsinline preload="none" aria-label="A chat command sends an announcement to the whole server"></video><figcaption><h3>Global Announcements</h3><p>Commission. A chat command that sends a message to the whole server.</p></figcaption></figure>
-      <figure><video class="clip" src="assets/clips/likes-leaderboard.mp4" poster="assets/clips/likes-leaderboard.webp" muted loop playsinline preload="none" aria-label="Likes leaderboard with a player profile card"></video><figcaption><h3>Likes Leaderboard</h3><p>Commission. A live top-likes board with player profile cards.</p></figcaption></figure>
-    </div>
-
+  </div>
+  <div class="wrap">
     <p class="tik">More clips on TikTok:
       <a href="https://www.tiktok.com/@prorsole.dev/video/7591986043063127316" target="_blank" rel="noopener">Clip 1</a>
       <a href="https://www.tiktok.com/@prorsole.dev/video/7583445317203315988" target="_blank" rel="noopener">Clip 2</a>
@@ -629,7 +715,7 @@ Shop.__index = Shop
   <div class="end"><div class="wrap">&copy; 2027 Prorsole, Chile</div></div>
 </footer>
 
-<dialog id="box" aria-label="Full size picture"><img alt=""><button type="button">Close</button></dialog>
+<dialog id="box" aria-label="Full size"><div></div><button type="button">Close</button></dialog>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -668,12 +754,140 @@ Shop.__index = Shop
     clearTimeout(hide); hide = setTimeout(() => toast.classList.remove('on'), 3000);
   }));
 
-  /* full-size pictures */
-  const box = $('#box'), big = $('img', box);
-  $$('.zoom').forEach((z) => z.addEventListener('click', () => {
-    const i = $('img', z); big.src = i.src; big.alt = i.alt; box.showModal();
+  /* full size, picture or video */
+  const box = $('#box'), slot = $('div', box);
+  const enlarge = (m) => {
+    const c = document.createElement(m.tagName); c.src = m.src;
+    if (m.tagName === 'VIDEO') { c.muted = c.loop = c.controls = c.playsInline = c.autoplay = true; } else c.alt = m.alt;
+    slot.replaceChildren(c); box.showModal();
+  };
+  box.addEventListener('click', (e) => { if (e.target.tagName !== 'VIDEO') box.close(); });
+  box.addEventListener('close', () => slot.replaceChildren());
+
+  /* showcases: every change turns the screen over, one cube at a time */
+  const ease = (p) => (p < 0.5 ? 2 * p * p : 1 - 2 * (1 - p) * (1 - p));
+  const shows = $$('.show').map((el) => {
+    const stage = $('.stage', el), canvas = $('canvas', stage), g = canvas.getContext('2d');
+    const hold = $('.hold', stage), picks = $$('.pick', el), dark = getComputedStyle(stage).backgroundColor;
+    const stud = getComputedStyle(el).getPropertyValue('--hi');
+    const media = [], first = $('img.m', stage), unit = (v) => Math.min(1, Math.max(0, v)); let cur = -1, run = 0, seen = false, near = false, next = -1;
+
+    /* the picture or video behind each brick, made the first time it is needed */
+    const get = (i) => {
+      if (media[i]) return media[i];
+      const d = picks[i].dataset, [x, y] = d.pos.split(' ').map(Number);
+      const poster = new Image(); poster.src = d.poster || $('img', picks[i]).src;
+      let m = i === 0 && d.img ? first : document.createElement(d.video ? 'video' : 'img');
+      if (d.video) { m.muted = m.loop = m.playsInline = true; m.preload = 'auto'; m.poster = poster.src; m.setAttribute('aria-label', $('b', picks[i]).textContent); }
+      else if (i) m.alt = $('b', picks[i]).textContent;
+      if (!m.src) m.src = d.video || d.img;
+      m.classList.add('m'); m.style.objectPosition = m.style.transformOrigin = x + '% ' + y + '%'; if (d.fit) m.style.objectFit = d.fit;
+      if (!m.parentNode) stage.insertBefore(m, canvas);
+      return (media[i] = { m, poster, fit: d.fit, x: x / 100, y: y / 100 });
+    };
+    const ready = (o) => (o.m.tagName === 'VIDEO'
+      ? (o.m.readyState > 1 ? 0 : new Promise((r) => { o.m.addEventListener('loadeddata', r, { once: true }); setTimeout(r, 900); }))
+      : o.m.decode().catch(() => {}));
+
+    /* what part of the source fills the screen, same maths as object-fit */
+    const view = (o, W, H, zoom) => {
+      if (!o) return null;
+      const src = o.m.tagName === 'VIDEO' && o.m.readyState < 2 ? o.poster : o.m;
+      const w = src.videoWidth || src.naturalWidth, h = src.videoHeight || src.naturalHeight;
+      if (!w) return null;
+      const k = Math[o.fit ? 'min' : 'max'](W / w, H / h), vw = W / k, vh = H / k;
+      return { src, bars: o.fit, x: (w - vw) * o.x + (vw - vw / zoom) * o.x, y: (h - vh) * o.y + (vh - vh / zoom) * o.y, w: vw / zoom, h: vh / zoom };
+    };
+    const face = (v, c, r, C, R, x, y, w, h, shade) => {
+      if (w < 0.3) return;
+      if (v && v.bars) { g.fillStyle = dark; g.fillRect(x, y, w, h); }
+      if (v) g.drawImage(v.src, v.x + (v.w * c) / C, v.y + (v.h * r) / R, v.w / C, v.h / R, x, y, w, h);
+      else {
+        g.fillStyle = dark; g.fillRect(x, y, w, h);
+        g.fillStyle = stud; g.beginPath(); g.ellipse(x + w / 2, y + h / 2, w * 0.28, h * 0.28, 0, 0, 7); g.fill();
+      }
+      if (shade > 0.01) { g.fillStyle = 'rgba(0,0,0,' + shade + ')'; g.fillRect(x, y, w, h); }
+    };
+    const size = () => {
+      const d = Math.min(devicePixelRatio || 1, 1.5), W = Math.round(stage.clientWidth * d), H = Math.round(stage.clientHeight * d);
+      canvas.width = W; canvas.height = H;
+      const C = stage.clientWidth > 620 ? (el.classList.contains('side') ? 16 : 14) : 8;
+      return { W, H, C, R: Math.max(1, Math.round(H / (W / C))) };
+    };
+    const paint = (s, a, b, t, ox, oy) => {
+      const { W, H, C, R } = s, w = W / C, h = H / R; let busy = false;
+      g.fillStyle = '#0b0b0b'; g.fillRect(0, 0, W, H);
+      for (let r = 0; r < R; r++) for (let c = 0; c < C; c++) {
+        const far = Math.hypot((c + 0.5) / C - ox, ((r + 0.5) / R - oy) * (R / C)) * 620 + ((c * 7 + r * 13) % 5) * 26;
+        const p = Math.min(1, Math.max(0, (t - far) / 520)), x = c * w, y = r * h;
+        if (p < 1) busy = true;
+        if (p === 0) { face(a, c, r, C, R, x, y, w + 0.6, h + 0.6, 0); continue; }
+        if (p === 1) { face(b, c, r, C, R, x, y, w + 0.6, h + 0.6, 0); continue; }
+        const q = ease(p) * Math.PI / 2, co = Math.cos(q), si = Math.sin(q), k = 1 / (co + si), top = y + (h - h * k) / 2;
+        face(a, c, r, C, R, x, top, w * co * k, h * k, si * 0.55);
+        face(b, c, r, C, R, x + w * co * k, top, w * si * k, h * k, co * 0.55);
+      }
+      return busy;
+    };
+    const blank = () => { if (cur < 0) { const s = size(); paint(s, null, null, 0, 0, 0); } };
+    blank(); addEventListener('resize', blank);
+
+    const go = async (i, ox = 0.5, oy = 1) => {
+      if (i === cur) return;
+      const from = cur < 0 ? null : get(cur), to = get(i), id = ++run;
+      cur = i;
+      picks.forEach((p, n) => { p.classList.toggle('on', n === i); $('.hit', p).setAttribute('aria-pressed', n === i); });
+      const video = to.m.tagName === 'VIDEO';
+      await ready(to);
+      if (id !== run) return;
+      el.style.setProperty('--t', (video && to.m.duration ? Math.max(6, to.m.duration) : 7) + 's');
+      if (video) { to.m.currentTime = 0; if (!calm) to.m.play().catch(() => {}); }
+      const end = () => {
+        if (first !== get(0).m) first.remove();
+        media.forEach((o) => { if (!o) return; o.m.classList.toggle('on', o === to); if (o !== to && o.m.pause) o.m.pause(); });
+        canvas.style.visibility = 'hidden'; get((i + 1) % picks.length);
+      };
+      if (calm) return end();
+      const was = from && getComputedStyle(from.m).transform.match(/matrix\(([\d.]+)/), zoom = was ? +was[1] : 1;
+      const s = size(), t0 = performance.now(); canvas.style.visibility = 'visible';
+      const step = (t) => {
+        if (id !== run) return;
+        if (paint(s, view(from, s.W, s.H, zoom), view(to, s.W, s.H, 1), t - t0, ox, oy)) requestAnimationFrame(step); else end();
+      };
+      step(t0);
+    };
+
+    /* it plays by itself until you choose something or press Pause */
+    const auto = (on) => { el.classList.toggle('auto', on && !calm); hold.textContent = on ? 'Pause' : 'Play'; };
+    if (calm) hold.remove();
+    hold.addEventListener('click', () => auto(!el.classList.contains('auto')));
+    picks.forEach((p, i) => {
+      p.addEventListener('click', (e) => {
+        if (e.target.closest('a') || i === cur) return;
+        const a = p.getBoundingClientRect(), b = stage.getBoundingClientRect();
+        auto(false);
+        go(i, unit((a.left + a.width / 2 - b.left) / b.width), unit((a.top + a.height / 2 - b.top) / b.height));
+        /* stacked list: closing the brick above must not move the one you tapped */
+        if (b.width === a.width) scrollBy({ top: p.getBoundingClientRect().top - a.top, behavior: 'instant' });
+      });
+      $('.load', p).addEventListener('animationend', () => go((i + 1) % picks.length, 0, 0.5));
+    });
+    $('.full', stage).addEventListener('click', () => { if (cur >= 0) enlarge(get(cur).m); });
+
+    new IntersectionObserver(([e]) => {
+      near = e.isIntersecting; el.classList.toggle('away', !near);
+      if (near && next >= 0) { go(next); next = -1; } else if (near && !seen) { auto(true); go(0, 0, 1); }
+      if (near) seen = true;
+      const m = cur >= 0 && get(cur).m;
+      if (m && m.play) { if (near && !calm) m.play().catch(() => {}); else m.pause(); }
+    }, { threshold: 0.3 }).observe(stage);
+
+    return { has: (k) => picks.findIndex((p) => p.dataset.k === k), pick: (i) => { auto(false); if (near) go(i); else next = i; el.scrollIntoView(); } };
+  });
+  $$('[data-go]').forEach((a) => a.addEventListener('click', (e) => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+    shows.forEach((s) => { const i = s.has(a.dataset.go); if (i >= 0) { e.preventDefault(); s.pick(i); } });
   }));
-  box.addEventListener('click', () => box.close());
 
   /* guitars: 36 rendered frames in a 6 x 6 sheet, one every 10 degrees */
   const W = 300, H = 650, N = 36;
